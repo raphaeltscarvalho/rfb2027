@@ -76,7 +76,7 @@ details li{color:var(--mu)}details li.caiu{color:var(--fg)}li.caiu>span{font-wei
 details li p{font-size:.9rem;margin:.15rem 0 .3rem;padding-left:.6rem;border-left:2px solid var(--ac)}li p b{font:500 .8rem var(--fm);color:var(--ac)}li p em{color:var(--mu);font-style:normal;white-space:nowrap}li p em.anul{color:var(--t4);font-weight:700}
 @media (max-width:640px){.comp.c27{grid-template-columns:1fr}.cx{grid-template-columns:1fr}.aval{grid-template-columns:1fr;gap:.75rem}.op{display:none}th,td{padding:.45rem .4rem}.bar{display:none}.comp{grid-template-columns:1fr}.idx{display:none}.nv i{display:none}}
 .abas{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:1.25rem;border-bottom:3px solid var(--pri)}
-.abas a{flex:1 1 12rem;padding:.65rem .9rem;text-decoration:none;color:var(--fg);background:var(--sf);border:1px solid var(--ln);border-bottom:0;font:700 1.05rem var(--fd)}
+.abas a{flex:1 1 11rem;padding:.65rem .9rem;text-decoration:none;color:var(--fg);background:var(--sf);border:1px solid var(--ln);border-bottom:0;font:700 1rem var(--fd)}
 .abas a small{display:block;font:400 .85rem var(--ft);color:var(--mu)}
 .abas a[aria-current]{background:var(--pri);color:var(--pri-fg);border-color:var(--pri);box-shadow:inset 0 4px 0 var(--am)}.abas a[aria-current] small{color:inherit}
 .view{scroll-margin-top:1rem}
@@ -146,14 +146,32 @@ button:disabled,input:disabled{cursor:default;opacity:.55}
 .amp th{white-space:nowrap;font:500 .85rem var(--fm)}.amp td{vertical-align:top;font-size:.92rem}.amp th{vertical-align:top}
 @media (max-width:640px){.am{padding:0 .75rem}.am>summary{grid-template-columns:auto minmax(0,1fr)}.am>summary .barq,.am>summary em{grid-column:2}
 .amp thead{display:none}.amp tr{display:block;padding:.5rem .65rem;border-bottom:1px solid var(--ln)}.amp th,.amp td{display:block;border:0;padding:.1rem 0}.grupos27 li p{margin-left:1.2rem}}
+.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.5rem;border:0;padding:0;margin:0}
+.dias legend{font-weight:600;padding:0;margin-bottom:.4rem}.dias label{display:block;font-size:.85rem;font-weight:700;color:var(--tit)}.dias input{display:block;width:100%;margin-top:.2rem}
+.ajustes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:.75rem;margin-top:1rem}.ajustes label{font-size:.85rem;font-weight:700;color:var(--tit);min-width:0}.ajustes select{display:block;width:100%;margin-top:.2rem}
+.cfg-mat>summary{display:flex}.cfg-mat .tab{margin:.5rem 0}.tm td{white-space:nowrap}.tm th small{font-size:.8rem}
+button.principal{background:var(--pri);color:var(--pri-fg);border-color:var(--pri);font-weight:700;padding:.55rem 1.1rem}
+.acoes{margin-top:1.25rem}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(18rem,100%),1fr));gap:.75rem;align-items:start}
+.dia{background:var(--th);border:1px solid var(--ln);padding:.7rem;min-width:0}.dia.hoje{border:2px solid var(--pri)}.dia>p{font-size:.85rem;color:var(--mu);margin:.15rem 0 0}
+#s-grade ol{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.5rem}
+.bl{margin:0;background:var(--sf);border:1px solid var(--ln);border-left:5px solid var(--e);padding:.6rem .7rem;min-width:0}
+.bl.r{border-left-color:var(--am)}.bl.feito{border-left-color:var(--b)}.bl.prox{outline:2px solid var(--pri)}
+.bh strong{display:block;line-height:1.3}.bh span{display:block;font-size:.8rem;color:var(--mu)}.bl p{font-size:.88rem;margin:.35rem 0 0}
+.bi{list-style:none;margin:.4rem 0 0;padding:0;font-size:.88rem;line-height:1.4}.bi li{margin:.25rem 0}.bi a{font:500 .75rem var(--fm)}.bi small{color:var(--mu)}
+.ba{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem}.ba button{font-size:.82rem;padding:.3rem .6rem}
+.ba button.ok[aria-pressed="true"]{background:var(--b);border-color:var(--b);color:var(--sf);font-weight:700}
+.ciclo ol{max-width:44rem}
+@media (max-width:640px){.dias{grid-template-columns:repeat(4,minmax(0,1fr))}.abas a{flex-basis:9rem;font-size:.95rem;padding:.5rem .65rem}.ba button{padding:.45rem .7rem}
+.tm thead{display:none}.tm,.tm tbody{display:block}.tm tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .75rem;padding:.7rem;border-bottom:1px solid var(--ln)}.tm th{grid-column:1/-1}.tm th,.tm td{display:block;border:0;padding:0;text-align:left;white-space:normal;min-width:0}.tm td::before{content:attr(data-rot);display:block;font:700 .75rem var(--ft);color:var(--mu)}.tm select{width:100%}}
 </style>
 <div class="topo"><div>
 <h1>Raio-X do Edital: Auditor-Fiscal da Receita Federal</h1>
-<p class="sub">Auditor-Fiscal: o programa do próximo concurso (2027), os pontos de atenção, seu plano de estudo e a análise do edital e das provas anteriores.</p>
+<p class="sub">Auditor-Fiscal: o programa do próximo concurso (2027), os pontos de atenção, seu plano de estudo, o planejamento semanal e a análise do edital e das provas anteriores.</p>
 <p class="indep">Página de estudo independente, sem vínculo com a Receita Federal ou a FGV.</p>
 </div></div>
 <div class="wrap">
-<nav class="abas" aria-label="Concurso"><a href="#p2027">Próximo concurso (2027)<small>programa provisório</small></a><a href="#atencao">Pontos de atenção<small>o que caiu em 2023</small></a><a href="#plano">Plano de estudo<small>marque o que já estudou</small></a><a href="#p2022">Concurso anterior<small>edital 2022 e provas de 2023</small></a></nav>
+<nav class="abas" aria-label="Concurso"><a href="#p2027">Próximo concurso (2027)<small>programa provisório</small></a><a href="#atencao">Pontos de atenção<small>o que caiu em 2023</small></a><a href="#plano">Plano de estudo<small>marque o que já estudou</small></a><a href="#semana">Planejamento semanal<small>monte sua rotina</small></a><a href="#p2022">Concurso anterior<small>edital 2022 e provas de 2023</small></a></nav>
 
 <div id="p2027" class="view">
 <div class="aviso">
@@ -412,6 +430,68 @@ button:disabled,input:disabled{cursor:default;opacity:.55}
 </div>
 <p><small>O programa é provisório e pode mudar no edital de abertura. Página independente, sem vínculo com a Receita Federal ou a FGV.</small></p>
 <div id="aviso-massa" class="flutua" hidden><span id="massa-txt" role="status"></span><button id="desfazer">Desfazer</button><button id="fechar" aria-label="Fechar aviso">Fechar</button></div>
+
+</div>
+
+<div id="semana" class="view">
+<p>Informe quanto tempo você tem em cada dia e ajuste a importância das matérias. A ferramenta monta os blocos da semana, sugere os conteúdos pendentes do seu <a href="#plano">plano de estudo</a> e acompanha o que foi cumprido.</p>
+<p id="s-salvo" class="salvo" role="status">Carregando seu planejamento…</p>
+
+<h2>1. Seu tempo</h2>
+<fieldset class="dias"><legend>Horas de estudo em cada dia</legend>
+<label><span>Seg</span><input type="number" min="0" max="14" step="0.5" inputmode="decimal" data-dia="0" disabled></label><label><span>Ter</span><input type="number" min="0" max="14" step="0.5" inputmode="decimal" data-dia="1" disabled></label><label><span>Qua</span><input type="number" min="0" max="14" step="0.5" inputmode="decimal" data-dia="2" disabled></label><label><span>Qui</span><input type="number" min="0" max="14" step="0.5" inputmode="decimal" data-dia="3" disabled></label><label><span>Sex</span><input type="number" min="0" max="14" step="0.5" inputmode="decimal" data-dia="4" disabled></label><label><span>Sáb</span><input type="number" min="0" max="14" step="0.5" inputmode="decimal" data-dia="5" disabled></label><label><span>Dom</span><input type="number" min="0" max="14" step="0.5" inputmode="decimal" data-dia="6" disabled></label>
+</fieldset>
+<div class="ajustes">
+<label>Duração do bloco<select id="s-bloco"><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 hora</option><option value="90">1 h 30 min</option></select></label>
+<label>Revisão e questões<select id="s-rev"><option value="0">Nenhum bloco</option><option value="10">Cerca de 10% dos blocos</option><option value="20">Cerca de 20% dos blocos</option><option value="30">Cerca de 30% dos blocos</option><option value="40">Cerca de 40% dos blocos</option></select></label>
+<label>Matérias por semana<select id="s-max"><option value="4">Até 4</option><option value="6">Até 6</option><option value="8">Até 8</option><option value="10">Até 10</option><option value="15">Todas as 15</option></select></label>
+<label>Conteúdos por bloco<select id="s-qtd"><option value="1">1 item</option><option value="2">2 itens</option><option value="3">3 itens</option></select></label>
+<label>Sugerir primeiro<select id="s-ordem"><option value="prog">Na ordem do programa</option><option value="2023">Itens cobrados em 2023</option></select></label>
+</div>
+<p id="s-total" aria-live="polite"></p>
+
+<h2>2. Suas matérias</h2>
+<details class="am cfg-mat"><summary><span>Ajustar relevância e domínio das 15 matérias</span></summary>
+<p>A sugestão inicial dá relevância 4 às específicas e 3 às básicas, porque em 2022 a prova discursiva cobrava só conhecimentos específicos. Os pesos de 2027 não foram definidos no material analisado, então ajuste como preferir. A coluna de 2023 serve de referência e conta as questões ligadas a itens do programa de 2027, incluídas as anuladas e as discursivas.</p>
+<div class="tab"><table class="tm">
+<thead><tr><th>Matéria</th><th class="num">Questões de 2023</th><th>Dificuldade</th><th>Relevância</th><th>Seu domínio</th><th class="num">Parte do estudo</th></tr></thead>
+<tbody>
+<tr data-slug="portugues" data-padrao="3"><th scope="row">Língua Portuguesa<small>Módulo I · básicos</small></th><td class="num" data-rot="Questões de 2023">10</td><td data-rot="Dificuldade"><span class="nv n2"><i aria-hidden="true"><b class=on></b><b class=on></b><b></b><b></b></i>Média</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Língua Portuguesa" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Língua Portuguesa" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="ingles" data-padrao="3"><th scope="row">Língua Inglesa<small>Módulo I · básicos</small></th><td class="num" data-rot="Questões de 2023">8</td><td data-rot="Dificuldade"><span class="nv n1"><i aria-hidden="true"><b class=on></b><b></b><b></b><b></b></i>Baixa</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Língua Inglesa" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Língua Inglesa" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="rlm" data-padrao="3"><th scope="row">Raciocínio Lógico-Matemático e Estatística<small>Módulo I · básicos</small></th><td class="num" data-rot="Questões de 2023">14</td><td data-rot="Dificuldade"><span class="nv n3"><i aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b></b></i>Alta</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Raciocínio Lógico-Matemático e Estatística" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Raciocínio Lógico-Matemático e Estatística" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="dconst" data-padrao="3"><th scope="row">Direito Constitucional<small>Módulo I · básicos</small></th><td class="num" data-rot="Questões de 2023">8</td><td data-rot="Dificuldade"><span class="nv n3"><i aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b></b></i>Alta</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Direito Constitucional" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Direito Constitucional" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="dadm" data-padrao="3"><th scope="row">Direito Administrativo<small>Módulo I · básicos</small></th><td class="num" data-rot="Questões de 2023">9</td><td data-rot="Dificuldade"><span class="nv n3"><i aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b></b></i>Alta</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Direito Administrativo" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Direito Administrativo" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="economia" data-padrao="3"><th scope="row">Economia e Finanças Públicas<small>Módulo I · básicos</small></th><td class="num" data-rot="Questões de 2023">6</td><td data-rot="Dificuldade"><span class="nv n3"><i aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b></b></i>Alta</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Economia e Finanças Públicas" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Economia e Finanças Públicas" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="adm" data-padrao="3"><th scope="row">Administração Geral e Pública<small>Módulo I · básicos</small></th><td class="num" data-rot="Questões de 2023">8</td><td data-rot="Dificuldade"><span class="nv n1"><i aria-hidden="true"><b class=on></b><b></b><b></b><b></b></i>Baixa</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Administração Geral e Pública" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Administração Geral e Pública" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="dados" data-padrao="3"><th scope="row">Fluência em Dados<small>Módulo I · básicos</small></th><td class="num" data-rot="Questões de 2023">10</td><td data-rot="Dificuldade"><span class="nv n3"><i aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b></b></i>Alta</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Fluência em Dados" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Fluência em Dados" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="contabilidade" data-padrao="4"><th scope="row">Contabilidade Geral e Avançada<small>Módulo II · específicos</small></th><td class="num" data-rot="Questões de 2023">6</td><td data-rot="Dificuldade"><span class="nv n4"><i aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b class=on></b></i>Muito alta</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Contabilidade Geral e Avançada" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Contabilidade Geral e Avançada" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="auditoria" data-padrao="4"><th scope="row">Auditoria<small>Módulo II · específicos</small></th><td class="num" data-rot="Questões de 2023">9</td><td data-rot="Dificuldade"><span class="nv n3"><i aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b></b></i>Alta</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Auditoria" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Auditoria" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="dtrib" data-padrao="4"><th scope="row">Direito Tributário<small>Módulo II · específicos</small></th><td class="num" data-rot="Questões de 2023">11</td><td data-rot="Dificuldade"><span class="nv n3"><i aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b></b></i>Alta</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Direito Tributário" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Direito Tributário" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="dprev" data-padrao="4"><th scope="row">Direito Previdenciário<small>Módulo II · específicos</small></th><td class="num" data-rot="Questões de 2023">8</td><td data-rot="Dificuldade"><span class="nv n3"><i aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b></b></i>Alta</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Direito Previdenciário" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Direito Previdenciário" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="legtrib" data-padrao="4"><th scope="row">Legislação Tributária<small>Módulo II · específicos</small></th><td class="num" data-rot="Questões de 2023">9</td><td data-rot="Dificuldade"><span class="nv n4"><i aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b class=on></b></i>Muito alta</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Legislação Tributária" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Legislação Tributária" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="comint" data-padrao="4"><th scope="row">Comércio Internacional<small>Módulo II · específicos</small></th><td class="num" data-rot="Questões de 2023">7</td><td data-rot="Dificuldade"><span class="nv n2"><i aria-hidden="true"><b class=on></b><b class=on></b><b></b><b></b></i>Média</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Comércio Internacional" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Comércio Internacional" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="legadu" data-padrao="4"><th scope="row">Legislação Aduaneira<small>Módulo II · específicos</small></th><td class="num" data-rot="Questões de 2023">9</td><td data-rot="Dificuldade"><span class="nv n4"><i aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b class=on></b></i>Muito alta</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Legislação Aduaneira" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Legislação Aduaneira" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr>
+</tbody></table></div>
+<p><button type="button" id="s-sugestao">Voltar à sugestão inicial</button></p>
+</details>
+
+<div class="ctl acoes"><label id="s-quando-l">Começar <select id="s-quando"><option value="atual">nesta semana, a partir de hoje</option><option value="prox">na próxima semana, completa</option></select></label><button type="button" id="s-gerar" class="principal">Montar minha semana</button><button type="button" id="s-prox" hidden>Planejar a semana seguinte</button></div>
+<div id="s-confirma" class="aviso" hidden><p id="s-confirma-txt"></p><div class="ctl"><button type="button" id="s-sim">Confirmar</button><button type="button" id="s-nao">Cancelar</button></div></div>
+<p id="s-msg" role="status"></p>
+
+<div id="s-semana" hidden>
+<h2 id="s-titulo">3. Sua semana</h2>
+<div class="placar">
+<div class="e"><strong id="s-feitos">0</strong><span>Blocos feitos</span></div>
+<div class="e"><strong id="s-horas">0</strong><span>Horas cumpridas</span></div>
+<div class="r"><strong id="s-pct">0%</strong><span>Da semana cumprida</span></div>
+</div>
+<div class="barra grande" aria-hidden="true"><i class="r" id="s-barra"></i></div>
+<div class="ctl" role="group" aria-label="Forma de ver a semana"><button type="button" data-vs="dia" aria-pressed="true">Por dia</button><button type="button" data-vs="ciclo" aria-pressed="false">Ciclo, sem dia fixo</button></div>
+<p id="s-dica"></p>
+<div id="s-grade"></div>
+<h3 class="turno">Distribuição por matéria</h3>
+<div class="tab"><table><thead><tr><th>Matéria</th><th class="num">Blocos feitos</th><th class="num">Tempo previsto</th></tr></thead><tbody id="s-dist"></tbody></table></div>
+<p id="s-fora"></p>
+</div>
+
+<div id="s-hist" hidden><h3 class="turno">Semanas anteriores</h3>
+<div class="tab"><table><thead><tr><th>Semana de</th><th class="num">Blocos</th><th class="num">Horas</th><th class="num">Cumprido</th></tr></thead><tbody id="s-linhas"></tbody></table></div></div>
+
+<h2>Como a distribuição é feita</h2>
+<ul class="notas">
+<li><strong>Parte de cada matéria:</strong> relevância, multiplicada pelo domínio (iniciante pesa mais, avançado pesa menos) e pela dificuldade preliminar da aba 2027.</li>
+<li><strong>Rodízio:</strong> quando há mais matérias ativas que o limite semanal, as que ficam de fora acumulam prioridade para as semanas seguintes.</li>
+<li><strong>Frequência:</strong> havendo blocos suficientes, cada matéria escolhida aparece pelo menos duas vezes. A mesma matéria não se repete no dia enquanto houver outra disponível.</li>
+<li><strong>Revisão:</strong> os blocos são espalhados pela semana e retomam o que foi previsto desde a revisão anterior.</li>
+</ul>
+<p><small>É um ponto de partida para organizar a rotina, não uma garantia de cobrir o programa até a prova. As horas contam blocos marcados como feitos; não há cronômetro.</small></p>
 
 </div>
 
@@ -692,6 +772,8 @@ busca27.oninput=filtrar27;
 so27.onclick=()=>{so27.setAttribute('aria-pressed',so27.getAttribute('aria-pressed')!=='true');filtrar27()};
 function limpar27(alvo){busca27.value='';so27.setAttribute('aria-pressed','false');filtrar27();for(let x=alvo;x;x=x.parentElement)if(x.tagName==='DETAILS')x.open=true}
 
+/* ligação com o planejamento semanal, que usa as mesmas marcações e o mesmo banco */
+const PLANO={ouv:[],emitir(...a){this.ouv.forEach(f=>f(...a))}};
 (()=>{
 const raiz=document.getElementById('plano'),el=id=>document.getElementById(id);
 const NOMES={p:'Pendente',e:'Estudado',r:'Revisado'},LOCAL='afrfb-plano-2027';
@@ -724,7 +806,7 @@ const c=conta(folhas),t=folhas.length,visto=c.e+c.r;
 for(const k in c)el('n-'+k).textContent=pronto?c[k]:'–';
 barra(el('barra'),c,t);
 el('resumo').textContent=pronto?'Você já estudou '+visto+' de '+t+' itens ('+pct(visto,t)+'%) e revisou '+c.r+' ('+pct(c.r,t)+'%).':'';
-el('meta').disabled=!pronto;el('meta').value=meta;ritmo(c.p)}
+el('meta').disabled=!pronto;el('meta').value=meta;ritmo(c.p);PLANO.emitir('marcas')}
 function ritmo(pend){const o=el('ritmo');
 if(!meta){o.textContent='Escolha uma data para ver o ritmo semanal necessário.';return}
 const h=new Date(),[a,m,d]=meta.split('-').map(Number),dias=Math.round((new Date(a,m-1,d)-new Date(h.getFullYear(),h.getMonth(),h.getDate()))/864e5);
@@ -784,17 +866,178 @@ el('ordem').onchange=()=>{const k=el('ordem').value,L=el('lista');
 [...mats].sort((a,b)=>(k==='ord'?0:b.dataset[k]-a.dataset[k])||a.dataset.ord-b.dataset.ord).forEach(m=>L.appendChild(m))};
 
 function modoLocal(){col=null;try{const d=JSON.parse(localStorage.getItem(LOCAL)||'{}');CHAVES.forEach(k=>ler(k,d[k]))}catch(e){}
-pronto=true;pintar();status('Seu progresso fica salvo somente neste navegador.')}
+pronto=true;pintar();status('Seu progresso fica salvo somente neste navegador.');PLANO.emitir('local')}
 pintar();
-(async()=>{let db=null,id=null;
+PLANO.marcar=l=>pronto?aplicarMarcas(l):[];
+(async()=>{await 0;let db=null,id=null;
 try{if(window.claude&&window.claude.use){const [d,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);db=d;id=u&&await u.id()}}catch(e){}
 if(!db||!id){modoLocal();return}
-col=db.collection('data/users/'+id);
+col=db.collection('data/users/'+id);PLANO.emitir('conta',col);
 const espera=setTimeout(()=>status('Ainda não foi possível acessar seu progresso salvo. As marcações serão liberadas quando ele carregar.',true),10000);
 col.onSnapshot(snap=>{const por={};snap.docs.forEach(d=>por[d.id]=d.data());
 CHAVES.forEach(k=>{if(!sujos.has(k)&&!ocupados.has(k))ler(k,por['plano-'+k])});
 if(!snap.metadata.fromCache){clearTimeout(espera);if(!pronto){pronto=true;status('Progresso salvo na sua conta.')}}
-pintar()},()=>{clearTimeout(espera);pronto=false;pintar();status('Não foi possível acessar seu progresso salvo. Recarregue a página para tentar de novo.',true)})})();
+pintar();PLANO.emitir('docs',por,snap.metadata.fromCache)},()=>{clearTimeout(espera);pronto=false;PLANO.emitir('erro');pintar();status('Não foi possível acessar seu progresso salvo. Recarregue a página para tentar de novo.',true)})})();
+})();
+
+(()=>{
+const el=id=>document.getElementById(id),LOCAL='afrfb-semana-2027',DIAS=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+const mats=$('#semana .tm tbody tr').map((tr,ordem)=>{const slug=tr.dataset.slug,pm=el('pl-'+slug),folhas=[...pm.querySelectorAll('.folha')];
+return{slug,tr,ordem,padrao:+tr.dataset.padrao,idx:+pm.dataset.d,nome:tr.cells[0].firstChild.textContent,folhas,porH:new Map(folhas.map(f=>[f.dataset.h,f]))}});
+const porSlug=new Map(mats.map(m=>[m.slug,m]));
+const PADRAO=()=>({h:[3,3,3,3,3,5,0],bloco:60,rev:20,max:8,qtd:2,ordem:'prog',m:{}});
+let cfg=PADRAO(),sem=null,hist=[],pronto=false,col=null,vista='dia',pendente=null;
+
+/* datas locais, sem fuso */
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const data=s=>{const [a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d)};
+const soma=(s,n)=>{const d=data(s);d.setDate(d.getDate()+n);return iso(d)};
+const segunda=()=>{const h=new Date();return soma(iso(h),-((h.getDay()+6)%7))};
+const curta=s=>s.slice(8)+'/'+s.slice(5,7);
+const horas=min=>{const h=Math.floor(min/60),m=Math.round(min%60);return h?h+' h'+(m?' '+m+' min':''):m+' min'};
+const plural=(n,um,varios)=>n+' '+(n===1?um:varios);
+
+/* leitura defensiva do que foi salvo */
+const num=(v,min,max,p)=>typeof v==='number'&&v>=min&&v<=max?v:p;
+const um=(v,l,p)=>l.includes(v)?v:p;
+function lerCfg(d){const c=PADRAO();if(d){if(Array.isArray(d.h)&&d.h.length===7)c.h=d.h.map(x=>num(x,0,14,0));
+c.bloco=um(d.bloco,[30,45,60,90],60);c.rev=um(d.rev,[0,10,20,30,40],20);c.max=um(d.max,[4,6,8,10,15],8);c.qtd=um(d.qtd,[1,2,3],2);c.ordem=um(d.ordem,['prog','2023'],'prog');
+if(d.m)for(const m of mats){const v=d.m[m.slug];if(Array.isArray(v))c.m[m.slug]=[um(v[0],[0,1,2,3,4,5],m.padrao),um(v[1],[1,2,3],2)]}}cfg=c}
+function lerCred(o){const r={};for(const m of mats)if(o&&typeof o[m.slug]==='number'&&isFinite(o[m.slug]))r[m.slug]=o[m.slug];return r}
+function lerSem(d){sem=null;if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d.ini)||!Array.isArray(d.b))return;
+const b=d.b.filter(x=>x&&x.d>=0&&x.d<7&&Number.isInteger(x.d)&&(x.t==='r'||x.t==='e'&&porSlug.has(x.s))).slice(0,300)
+.map(x=>x.t==='r'?{d:x.d,t:'r',f:x.f?1:0}:{d:x.d,t:'e',s:x.s,i:Array.isArray(x.i)?x.i.filter(h=>porSlug.get(x.s).porH.has(h)):[],f:x.f?1:0});
+sem={ini:d.ini,de:um(d.de,[0,1,2,3,4,5,6],0),bloco:um(d.bloco,[30,45,60,90],60),sig:String(d.sig||''),c0:lerCred(d.c0),c:lerCred(d.c),b}}
+function lerHist(d){hist=d&&Array.isArray(d.s)?d.s.filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.ini)&&x.t>0&&x.f>=0&&x.min>=0).slice(0,26):[]}
+const DOCS={config:{ler:lerCfg,dados:()=>cfg},atual:{ler:lerSem,dados:()=>sem||{}},hist:{ler:lerHist,dados:()=>({s:hist})}};
+
+/* armazenamento: mesmo banco privado do plano de estudo; sem ele, o navegador */
+const status=(t,erro)=>{const s=el('s-salvo');s.textContent=t;s.classList.toggle('erro',!!erro)};
+const sujos=new Set(),ocupados=new Set();let relogio=0,falhou=false;
+async function enviar(k){if(ocupados.has(k))return;ocupados.add(k);
+while(sujos.has(k)){sujos.delete(k);const d=JSON.parse(JSON.stringify(DOCS[k].dados()));
+try{try{await col.doc('semana-'+k).set(d)}catch(e){if(e&&e.code!=='unavailable')throw e;await new Promise(r=>setTimeout(r,800+Math.random()*800));await col.doc('semana-'+k).set(d)}}
+catch(e){sujos.add(k);falhou=true;break}}
+ocupados.delete(k);
+if(!ocupados.size){if(falhou){status('Não foi possível salvar as últimas alterações. Mantenha a página aberta. Se persistir, seu acesso pode ser somente de leitura. ',true);
+const b=document.createElement('button');b.type='button';b.textContent='Tentar salvar de novo';b.onclick=()=>salvar();el('s-salvo').appendChild(b)}else if(!sujos.size)status('Planejamento salvo na sua conta.')}}
+function salvar(...chaves){if(!col){try{localStorage.setItem(LOCAL,JSON.stringify(Object.fromEntries(Object.keys(DOCS).map(k=>[k,DOCS[k].dados()]))));status('Salvo somente neste navegador. Outros aparelhos não verão este planejamento.')}
+catch(e){status('Não é possível salvar nesta visualização: o planejamento se perde ao fechar a página.',true)}return}
+chaves.forEach(k=>sujos.add(k));status('Salvando…');clearTimeout(relogio);relogio=setTimeout(()=>{falhou=false;[...sujos].forEach(enviar)},600)}
+addEventListener('beforeunload',e=>{if(sujos.size||ocupados.size){e.preventDefault();e.returnValue=''}});
+
+/* distribuição */
+const peso=m=>cfg.m[m.slug]?cfg.m[m.slug][0]:m.padrao;
+const nivel=m=>cfg.m[m.slug]?cfg.m[m.slug][1]:2;
+const nota=m=>peso(m)*[0,1.3,1,.7][nivel(m)]*(1+(m.idx-3)*.15);
+const diaHoje=()=>(new Date().getDay()+6)%7;
+const capacidade=de=>cfg.h.map((x,d)=>d<de?0:Math.floor(x*60/cfg.bloco+1e-9));
+function contas(de=0){const cap=capacidade(de),T=cap.reduce((a,b)=>a+b,0),R=T>1?Math.min(T-1,Math.round(T*cfg.rev/100)):0;return{cap,T,R,E:T-R}}
+const assinatura=()=>JSON.stringify([cfg.h,cfg.bloco,cfg.rev,cfg.max,cfg.qtd,cfg.ordem,mats.map(m=>[peso(m),nivel(m)])]);
+const nova=()=>!sem||sem.ini<segunda();
+function alvo(){if(!nova())return{ini:sem.ini,de:sem.de};return el('s-quando').value==='prox'?{ini:soma(segunda(),7),de:0}:{ini:segunda(),de:diaHoje()}}
+function montar(ini,c0,de){const{cap,T,R,E}=contas(de),ativas=mats.filter(m=>nota(m)>0),tot=ativas.reduce((a,m)=>a+nota(m),0);
+const cred={};ativas.forEach(m=>cred[m.slug]=Math.max(-E,Math.min(E,c0[m.slug]||0))+E*nota(m)/tot);
+const K=Math.min(cfg.max,E,ativas.length),esc=[...ativas].sort((a,b)=>cred[b.slug]-cred[a.slug]||nota(b)-nota(a)||a.ordem-b.ordem).slice(0,K);
+const min=E>=2*K?2:1,te=esc.reduce((a,m)=>a+nota(m),0),resto=E-K*min,n={};
+const cotas=esc.map(m=>{const q=resto*nota(m)/te;n[m.slug]=min+Math.floor(q);return[m,q%1]});
+let sobra=E-esc.reduce((a,m)=>a+n[m.slug],0);cotas.sort((a,b)=>b[1]-a[1]||a[0].ordem-b[0].ordem).forEach(([m])=>{if(sobra>0){n[m.slug]++;sobra--}});
+const c={...cred};esc.forEach(m=>c[m.slug]-=n[m.slug]);
+const fila={};esc.forEach(m=>{let l=m.folhas.filter(f=>f.dataset.st==='p');if(!l.length)l=m.folhas.filter(f=>f.dataset.st==='e');
+if(cfg.ordem==='2023')l=[...l].sort((a,b)=>!!b.querySelector('.t23')-!!a.querySelector('.t23'));fila[m.slug]=l.map(f=>f.dataset.h)});
+const vagas=[];cap.forEach((q,d)=>{for(let i=0;i<q;i++)vagas.push(d)});
+const revisoes=new Set();for(let k=0;k<R;k++)revisoes.add(Math.floor((k+1)*T/R)-1);
+const falta={...n},cur={},usadas=cap.map(()=>new Set());
+const b=vagas.map((d,i)=>{if(revisoes.has(i))return{d,t:'r',f:0};
+esc.forEach(m=>cur[m.slug]=(cur[m.slug]||0)+n[m.slug]);
+const livres=esc.filter(m=>falta[m.slug]>0),novas=livres.filter(m=>!usadas[d].has(m.slug)),m=(novas.length?novas:livres).reduce((a,x)=>cur[x.slug]>cur[a.slug]?x:a);
+cur[m.slug]-=E;falta[m.slug]--;usadas[d].add(m.slug);return{d,t:'e',s:m.slug,i:fila[m.slug].splice(0,cfg.qtd),f:0}});
+return{ini,de,bloco:cfg.bloco,sig:assinatura(),c0,c,b}}
+
+/* tela */
+const no=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;return x};
+const botao=(txt,k,fn)=>{const b=no('button',null,txt);b.type='button';b.dataset.k=k;b.disabled=!pronto;b.onclick=fn;return b};
+const item=(m,h)=>{const f=m.porH.get(h),p=f.querySelector('.pt');return{f,n:p.querySelector('b').textContent,t:p.lastChild.textContent.trim(),a:!!p.querySelector('.t23'),st:f.dataset.st}};
+const SIT={e:'estudado',r:'revisado'};
+function anteriores(i){const l=[];for(let j=i-1;j>=0&&sem.b[j].t==='e';j--)l.unshift(sem.b[j]);return l}
+function marcar(lista,v){PLANO.marcar(lista.map(f=>[f,v]))}
+function bloco(x,i,extra){const li=no('li','bl '+x.t+(x.f?' feito':'')),cab=no('div','bh');
+const m=x.t==='e'?porSlug.get(x.s):null;
+cab.append(no('strong',null,m?m.nome:'Revisão e questões'),no('span',null,(extra||'')+(m?'Estudo':'Retomada')+' · '+horas(sem.bloco)));li.append(cab);
+let acao=null;
+if(m){if(!x.i.length)li.append(no('p',null,'Sem itens pendentes para sugerir aqui: aprofunde o conteúdo ou resolva questões.'));
+else{const ul=no('ul','bi');x.i.forEach(h=>{const it=item(m,h),l=no('li'),a=no('a',null,it.n);a.href='#pl-'+m.slug;l.append(a,' '+it.t);if(it.a)l.append(' ',no('i','t23','2023'));if(it.st!=='p')l.append(' ',no('small',null,'· '+SIT[it.st]));ul.append(l)});li.append(ul);
+const p=x.i.map(h=>m.porH.get(h)).filter(f=>f.dataset.st==='p');
+if(x.f&&p.length)acao=botao('Marcar '+plural(p.length,'item','itens')+' como estudado'+(p.length>1?'s':''),'a'+i,()=>marcar(p,'e'))}}
+else{const ant=anteriores(i),g=new Map(),fs=new Set();ant.forEach(y=>{const mm=porSlug.get(y.s);if(!g.has(mm))g.set(mm,[]);y.i.forEach(h=>{g.get(mm).push(item(mm,h).n);fs.add(mm.porH.get(h))})});
+if(!g.size)li.append(no('p',null,'Retome conteúdos já estudados e resolva questões sobre eles.'));
+else{li.append(no('p',null,'Retome o que estava previsto desde a revisão anterior e resolva questões:'));const ul=no('ul','bi');g.forEach((ns,mm)=>ul.append(no('li',null,mm.nome+(ns.length?': '+(ns.length===1?'item ':'itens ')+ns.join(', '):''))));li.append(ul)}
+const e=[...fs].filter(f=>f.dataset.st==='e');
+if(x.f&&e.length)acao=botao('Marcar '+plural(e.length,'item','itens')+' como revisado'+(e.length>1?'s':''),'a'+i,()=>marcar(e,'r'))}
+const pe=no('div','ba'),ok=botao(x.f?'✓ Feito':'Marcar como feito','f'+i,()=>{x.f=x.f?0:1;pintar();salvar('atual')});
+ok.setAttribute('aria-pressed',!!x.f);ok.classList.add('ok');pe.append(ok);if(acao)pe.append(acao);li.append(pe);return li}
+function pintarSemana(){el('s-semana').hidden=!sem;if(!sem)return;
+const t=sem.b.length,f=sem.b.filter(x=>x.f).length,atual=segunda(),hoje=iso(new Date());
+el('s-titulo').textContent='3. Semana de '+curta(sem.ini)+' a '+curta(soma(sem.ini,6));
+el('s-feitos').textContent=f+' de '+t;el('s-horas').textContent=horas(f*sem.bloco);el('s-pct').textContent=(t?Math.floor(f*100/t):0)+'%';el('s-barra').style.width=(t?f*100/t:0)+'%';
+el('s-dica').textContent=sem.ini<atual?'Esta semana já terminou. Use “Montar minha semana” para guardar o resultado no histórico e montar uma nova.':vista==='dia'?'Siga os blocos de cada dia e marque o que concluir.':'Siga a ordem abaixo no seu ritmo. Se perder um dia, continue do próximo bloco pendente.';
+const g=el('s-grade');g.textContent='';
+if(vista==='dia'){g.className='grade';DIAS.forEach((nome,d)=>{const l=sem.b.map((x,i)=>[x,i]).filter(([x])=>x.d===d),dt=soma(sem.ini,d),c=no('section','dia'+(dt===hoje?' hoje':'')+(l.length?'':' livre'));
+const h=no('h4',null,nome+' · '+curta(dt));if(dt===hoje)h.append(' ',no('i','t23','Hoje'));c.append(h,no('p',null,l.length?l.filter(([x])=>x.f).length+' de '+plural(l.length,'bloco feito','blocos feitos')+' · '+horas(l.length*sem.bloco):d<sem.de?'Antes do início do planejamento':'Sem blocos'));
+if(l.length){const ol=no('ol');l.forEach(([x,i])=>ol.append(bloco(x,i)));c.append(ol)}g.append(c)})}
+else{g.className='ciclo';const ol=no('ol'),prox=sem.b.findIndex(x=>!x.f);sem.b.forEach((x,i)=>{const li=bloco(x,i,(i+1)+'º · '+(i===prox?'Próximo · ':''));if(i===prox)li.classList.add('prox');ol.append(li)});g.append(ol)}
+const dist=el('s-dist');dist.textContent='';
+const linhas=mats.map(m=>[m.nome,sem.b.filter(x=>x.s===m.slug)]).filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length);
+const rv=sem.b.filter(x=>x.t==='r');if(rv.length)linhas.push(['Revisão e questões',rv]);
+linhas.forEach(([n,l])=>{const tr=no('tr'),th=no('th',null,n);th.scope='row';tr.append(th,no('td','num',l.filter(x=>x.f).length+' de '+l.length),no('td','num',horas(l.length*sem.bloco)));dist.append(tr)});
+const fora=mats.filter(m=>nota(m)>0&&!sem.b.some(x=>x.s===m.slug));
+el('s-fora').textContent=fora.length?'Fora desta semana: '+fora.map(m=>m.nome).join(', ')+'.':''}
+function pintar(){const foco=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.k:null;
+$('#semana [data-dia]').forEach(i=>{if(i!==document.activeElement)i.value=cfg.h[i.dataset.dia];i.disabled=!pronto});
+for(const k of ['bloco','rev','max','qtd','ordem']){const s=el('s-'+k);s.value=cfg[k];s.disabled=!pronto}
+const tot=mats.reduce((a,m)=>a+nota(m),0);
+mats.forEach(m=>{const p=m.tr.querySelector('.s-peso'),n=m.tr.querySelector('.s-nivel');p.value=peso(m);n.value=nivel(m);p.disabled=n.disabled=!pronto;m.tr.querySelector('.parte').textContent=tot?(nota(m)*100/tot).toFixed(1).replace('.',',')+'%':'–'});
+el('s-sugestao').disabled=!pronto;
+const{T,R,E}=contas(),a=alvo(),ef=contas(a.de),ativas=mats.filter(m=>nota(m)>0).length,min=cfg.h.reduce((a,b)=>a+b,0)*60;
+el('s-total').textContent=!pronto?'':'Total: '+horas(min)+' por semana, em '+plural(T,'bloco','blocos')+' ('+E+' de estudo e '+R+' de revisão e questões).'+(T*cfg.bloco<min?' O tempo que não completa um bloco fica livre.':'')+(a.de&&nova()?' Começando hoje, esta semana fica com '+plural(ef.T,'bloco','blocos')+'.':'');
+el('s-quando-l').hidden=!nova();el('s-quando').disabled=!pronto;
+const atual=segunda(),g=el('s-gerar');
+g.textContent=nova()?'Montar minha semana':'Refazer a semana';
+g.disabled=!pronto||!ef.E||!ativas;
+el('s-prox').hidden=!sem||sem.ini!==atual;el('s-prox').disabled=!pronto||!E||!ativas;
+el('s-msg').textContent=!pronto?'':!E?'Informe tempo suficiente para pelo menos um bloco.':!ef.E?'Não há blocos de hoje até domingo. Escolha começar na próxima semana.':!ativas?'Ative pelo menos uma matéria.':sem&&sem.sig!==assinatura()&&sem.ini>=atual?'Há ajustes que ainda não estão na semana abaixo. Use “Refazer a semana” para aplicar.':'';
+el('s-hist').hidden=!hist.length;const l=el('s-linhas');l.textContent='';
+hist.forEach(x=>{const tr=no('tr'),th=no('th',null,curta(x.ini)+'/'+x.ini.slice(0,4));th.scope='row';tr.append(th,no('td','num',x.f+' de '+x.t),no('td','num',horas(x.min)),no('td','num',Math.floor(x.f*100/x.t)+'%'));l.append(tr)});
+pintarSemana();
+if(foco){const b=document.querySelector('#semana [data-k="'+foco+'"]')||document.querySelector('#semana [data-k="f'+foco.slice(1)+'"]');if(b)b.focus({preventScroll:true})}}
+
+function arquivar(){if(!sem||!sem.b.length)return;const f=sem.b.filter(x=>x.f).length;
+hist=[{ini:sem.ini,f,t:sem.b.length,min:f*sem.bloco},...hist.filter(x=>x.ini!==sem.ini)].sort((a,b)=>b.ini.localeCompare(a.ini)).slice(0,26)}
+function aplicar(ini,c0,guardar,de=0){if(guardar)arquivar();sem=montar(ini,c0,de);fechar();pintar();salvar('atual','hist')}
+const fechar=()=>{el('s-confirma').hidden=true;pendente=null};
+function confirmar(txt,fn){el('s-confirma-txt').textContent=txt;pendente=fn;el('s-confirma').hidden=false;el('s-sim').focus()}
+el('s-sim').onclick=()=>{if(pendente&&pronto)pendente()};el('s-nao').onclick=fechar;
+el('s-gerar').onclick=()=>{const a=alvo();
+if(nova())return aplicar(a.ini,sem?sem.c:{},!!sem,a.de);
+const f=sem.b.filter(x=>x.f).length,fn=()=>aplicar(a.ini,sem.c0,false,a.de);
+f?confirmar('Refazer a semana apaga a marcação de '+plural(f,'bloco feito','blocos feitos')+'. Os itens marcados no plano de estudo continuam como estão.',fn):fn()};
+el('s-prox').onclick=()=>{const f=sem.b.filter(x=>x.f).length,fn=()=>aplicar(soma(sem.ini,7),sem.c,true);
+f<sem.b.length?confirmar('A semana atual vai para o histórico com '+f+' de '+sem.b.length+' blocos feitos e sai da tela.',fn):fn()};
+const mudouCfg=()=>{fechar();pintar();salvar('config')};
+$('#semana [data-dia]').forEach(i=>i.onchange=()=>{const v=Math.max(0,Math.min(14,Math.round((parseFloat(i.value)||0)*4)/4));cfg.h[i.dataset.dia]=v;i.value=v;mudouCfg()});
+for(const k of ['bloco','rev','max','qtd','ordem'])el('s-'+k).onchange=e=>{cfg[k]=k==='ordem'?e.target.value:+e.target.value;mudouCfg()};
+mats.forEach(m=>m.tr.onchange=()=>{cfg.m[m.slug]=[+m.tr.querySelector('.s-peso').value,+m.tr.querySelector('.s-nivel').value];mudouCfg()});
+el('s-sugestao').onclick=()=>{cfg.m={};mudouCfg()};
+el('s-quando').value=diaHoje()>4?'prox':'atual';el('s-quando').onchange=()=>pintar();
+$('[data-vs]').forEach(b=>b.onclick=()=>{$('[data-vs]').forEach(x=>x.setAttribute('aria-pressed',x===b));vista=b.dataset.vs;pintarSemana()});
+
+PLANO.ouv.push((ev,a,b)=>{
+if(ev==='marcas'){if(pronto)pintar()}
+else if(ev==='local'){try{const d=JSON.parse(localStorage.getItem(LOCAL)||'{}');for(const k in DOCS)DOCS[k].ler(d[k])}catch(e){}pronto=true;pintar();status('Seu planejamento fica salvo somente neste navegador.')}
+else if(ev==='conta')col=a;
+else if(ev==='docs'){for(const k in DOCS)if(!sujos.has(k)&&!ocupados.has(k))DOCS[k].ler(a['semana-'+k]);if(!b&&!pronto){pronto=true;status('Planejamento salvo na sua conta.')}pintar()}
+else if(ev==='erro'){pronto=false;pintar();status('Não foi possível acessar seu planejamento salvo. Recarregue a página para tentar de novo.',true)}});
+pintar();
 })();
 
 </script>
