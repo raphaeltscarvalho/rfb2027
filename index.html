@@ -4,36 +4,40 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 /* Layout: resumo da prova -> quadro ordenável (centro da página) -> fichas por matéria */
-:root{--bg:#f3f5f4;--sf:#fff;--fg:#142523;--mu:#52645f;--ln:#d3dcd9;--ac:#0b6b63;--b:#0b6b63;--e:#27447a;--d:#a9b9b4;
---n1:#d9ecdf;--t1:#185c33;--n2:#f8ebb8;--t2:#664c00;--n3:#ffd9b8;--t3:#87390a;--n4:#f6c4c4;--t4:#85181d;
+:root{--bg:#f3f6fb;--sf:#fff;--fg:#12213d;--mu:#4b5a76;--ln:#d2dbea;--ac:#1351b4;--b:#146c2e;--e:#1351b4;--d:#9fb2d3;
+--pri:#0c326f;--pri-fg:#fff;--faixa:#071d41;--faixa-fg:#fff;--faixa-mu:#c5d4f0;--am:#ffcd07;--tit:#0c326f;--th:#e5edf9;
+--n1:#d9f0de;--t1:#115c27;--n2:#fff0b3;--t2:#5c4400;--n3:#ffd9b8;--t3:#87390a;--n4:#f6c4c4;--t4:#85181d;
 --fd:"Archivo","Arial Narrow",sans-serif;--ft:"Source Sans 3",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1716;--sf:#15211f;--fg:#e4eeeb;--mu:#9db1ac;--ln:#2a3c39;--ac:#5cc9bc;--b:#46b3a6;--e:#7d9fe0;--d:#4b615c;--n1:#173a26;--t1:#a5e3bb;--n2:#403411;--t2:#f3da7e;--n3:#4a2a12;--t3:#ffc095;--n4:#4d1b20;--t4:#ffb0b3;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1716;--sf:#15211f;--fg:#e4eeeb;--mu:#9db1ac;--ln:#2a3c39;--ac:#5cc9bc;--b:#46b3a6;--e:#7d9fe0;--d:#4b615c;--n1:#173a26;--t1:#a5e3bb;--n2:#403411;--t2:#f3da7e;--n3:#4a2a12;--t3:#ffc095;--n4:#4d1b20;--t4:#ffb0b3;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07101f;--sf:#0f1c32;--fg:#e6edf8;--mu:#a3b3ce;--ln:#273a5c;--ac:#8db8ff;--b:#66c981;--e:#8db8ff;--d:#4b6088;--pri:#2864c7;--pri-fg:#fff;--faixa:#0b2a60;--faixa-fg:#fff;--faixa-mu:#c5d4f0;--am:#ffcd07;--tit:#cfe0ff;--th:#172a4a;--n1:#173a26;--t1:#a5e3bb;--n2:#43370a;--t2:#ffdc66;--n3:#4a2a12;--t3:#ffc095;--n4:#4d1b20;--t4:#ffb0b3;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#07101f;--sf:#0f1c32;--fg:#e6edf8;--mu:#a3b3ce;--ln:#273a5c;--ac:#8db8ff;--b:#66c981;--e:#8db8ff;--d:#4b6088;--pri:#2864c7;--pri-fg:#fff;--faixa:#0b2a60;--faixa-fg:#fff;--faixa-mu:#c5d4f0;--am:#ffcd07;--tit:#cfe0ff;--th:#172a4a;--n1:#173a26;--t1:#a5e3bb;--n2:#43370a;--t2:#ffdc66;--n3:#4a2a12;--t3:#ffc095;--n4:#4d1b20;--t4:#ffb0b3;color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--ft)}
-.wrap{max-width:64rem;margin:auto;padding-block:2rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.topo{background:var(--faixa);color:var(--faixa-fg);border-bottom:6px solid var(--am)}
+.topo>div{max-width:64rem;margin:auto;padding-block:1.75rem 1.4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.topo .sub{color:var(--faixa-mu)}.topo .indep{font-size:.85rem;color:var(--faixa-mu);margin-bottom:0}
+.wrap{max-width:64rem;margin:auto;padding-block:0 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:var(--fd);line-height:1.15;text-wrap:balance;margin:0}
 h1{font-size:clamp(2rem,6vw,3.25rem);font-stretch:78%;font-weight:800}
-h2{font-size:1.5rem;margin:3rem 0 .75rem;font-weight:700}
-h3{font-size:1.2rem;font-weight:700}
+h2{font-size:1.5rem;margin:3rem 0 .75rem;font-weight:700;color:var(--tit)}
+h3{font-size:1.2rem;font-weight:700;color:var(--tit)}
 p{margin:.5rem 0;max-width:68ch}a{color:var(--ac)}
 .sub{color:var(--mu);font-size:1.1rem}
-.aviso{border:2px solid var(--t2);background:var(--n2);color:var(--t2);padding:.75rem 1rem;margin-top:1.25rem}
+.aviso{border:1px solid var(--am);border-left-width:6px;background:var(--n2);color:var(--t2);padding:.75rem 1rem;margin-top:1.25rem}
 .aviso p{max-width:none;margin:.25rem 0}
 .comp{display:grid;grid-template-columns:80fr 60fr 60fr;gap:3px;margin-top:1.5rem}
 .comp div{padding:.7rem .75rem;color:var(--sf);min-width:0}
-.comp div:nth-child(1){background:var(--b)}.comp div:nth-child(2){background:var(--e)}.comp div:nth-child(3){background:var(--fg)}
+.comp div:nth-child(1){background:var(--b)}.comp div:nth-child(2){background:var(--e)}.comp div:nth-child(3){background:var(--tit)}
 .comp strong{display:block;font:800 1.9rem/1 var(--fd)}.comp span{font-size:.85rem;line-height:1.3;display:block;margin-top:.3rem}
 .regras{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem;margin-top:1.25rem}
 .regras h3{font-size:1rem}.regras ul{margin:.4rem 0;padding-left:1.1rem}
 .ctl{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0}
 button,input{font:inherit;color:var(--fg);background:var(--sf);border:1px solid var(--ln);padding:.35rem .75rem;border-radius:3px}
-button{cursor:pointer}button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+button{cursor:pointer}button[aria-pressed="true"]{background:var(--pri);color:var(--pri-fg);border-color:var(--pri)}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .tab{overflow-x:auto;background:var(--sf);border:1px solid var(--ln)}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:.5rem .65rem;border-bottom:1px solid var(--ln);text-align:left;vertical-align:middle}
-thead th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);vertical-align:bottom}
+thead th{background:var(--th);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);vertical-align:bottom}
 thead th.num{font:700 .75rem var(--ft)}tbody th{font-weight:600}tbody th a{color:var(--fg)}th small{display:block;color:var(--mu);font-weight:400}
 .num{text-align:right;font:500 .9rem var(--fm)}
 .qq{white-space:nowrap}.qq>span:first-child{display:inline-block;width:1.7rem;font:500 .95rem var(--fm)}
@@ -71,10 +75,10 @@ summary em.sim{background:var(--ac);color:var(--sf);padding:0 .4rem;border-radiu
 details li{color:var(--mu)}details li.caiu{color:var(--fg)}li.caiu>span{font-weight:700}
 details li p{font-size:.9rem;margin:.15rem 0 .3rem;padding-left:.6rem;border-left:2px solid var(--ac)}li p b{font:500 .8rem var(--fm);color:var(--ac)}li p em{color:var(--mu);font-style:normal;white-space:nowrap}li p em.anul{color:var(--t4);font-weight:700}
 @media (max-width:640px){.comp.c27{grid-template-columns:1fr}.cx{grid-template-columns:1fr}.aval{grid-template-columns:1fr;gap:.75rem}.op{display:none}th,td{padding:.45rem .4rem}.bar{display:none}.comp{grid-template-columns:1fr}.idx{display:none}.nv i{display:none}}
-.abas{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:1.25rem;border-bottom:3px solid var(--fg)}
+.abas{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:1.25rem;border-bottom:3px solid var(--pri)}
 .abas a{flex:1 1 12rem;padding:.65rem .9rem;text-decoration:none;color:var(--fg);background:var(--sf);border:1px solid var(--ln);border-bottom:0;font:700 1.05rem var(--fd)}
 .abas a small{display:block;font:400 .85rem var(--ft);color:var(--mu)}
-.abas a[aria-current]{background:var(--fg);color:var(--bg);border-color:var(--fg)}.abas a[aria-current] small{color:inherit}
+.abas a[aria-current]{background:var(--pri);color:var(--pri-fg);border-color:var(--pri);box-shadow:inset 0 4px 0 var(--am)}.abas a[aria-current] small{color:inherit}
 .view{scroll-margin-top:1rem}
 .comp.c27{grid-template-columns:8fr 7fr}
 .mat27{background:var(--sf);border:1px solid var(--ln);padding:1.1rem 1.25rem;margin-bottom:1rem;scroll-margin-top:1rem}
@@ -118,7 +122,7 @@ button:disabled,input:disabled{cursor:default;opacity:.55}
 .seg button[data-v="e"][aria-pressed="true"]{background:var(--e);color:var(--sf);border-color:var(--e)}
 .seg button[data-v="r"][aria-pressed="true"]{background:var(--b);color:var(--sf);border-color:var(--b)}
 #plano.filtrando .massa,#plano.filtrando .pai .seg{display:none}
-.flutua{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:.5rem 1rem;justify-content:center;align-items:center;background:var(--fg);color:var(--bg);padding:.7rem max(16px,env(safe-area-inset-right,0px)) calc(.7rem + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:5}
+.flutua{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:.5rem 1rem;justify-content:center;align-items:center;background:var(--pri);color:var(--pri-fg);border-top:4px solid var(--am);padding:.7rem max(16px,env(safe-area-inset-right,0px)) calc(.7rem + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:5}
 #plano:has(.flutua:not([hidden])){padding-bottom:5rem}
 @media (max-width:640px){#plano li{grid-template-columns:minmax(0,1fr)}#plano li .seg{justify-self:end}.pm{padding:0 .75rem}
 .pm>summary{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"s n b" ". g g" ". c c"}.seg button{padding:.45rem .65rem}.placar strong{font-size:1.5rem}}
@@ -143,9 +147,12 @@ button:disabled,input:disabled{cursor:default;opacity:.55}
 @media (max-width:640px){.am{padding:0 .75rem}.am>summary{grid-template-columns:auto minmax(0,1fr)}.am>summary .barq,.am>summary em{grid-column:2}
 .amp thead{display:none}.amp tr{display:block;padding:.5rem .65rem;border-bottom:1px solid var(--ln)}.amp th,.amp td{display:block;border:0;padding:.1rem 0}.grupos27 li p{margin-left:1.2rem}}
 </style>
-<div class="wrap">
+<div class="topo"><div>
 <h1>Raio-X do Edital: Auditor-Fiscal da Receita Federal</h1>
 <p class="sub">Auditor-Fiscal: o programa do próximo concurso (2027), os pontos de atenção, seu plano de estudo e a análise do edital e das provas anteriores.</p>
+<p class="indep">Página de estudo independente, sem vínculo com a Receita Federal ou a FGV.</p>
+</div></div>
+<div class="wrap">
 <nav class="abas" aria-label="Concurso"><a href="#p2027">Próximo concurso (2027)<small>programa provisório</small></a><a href="#atencao">Pontos de atenção<small>o que caiu em 2023</small></a><a href="#plano">Plano de estudo<small>marque o que já estudou</small></a><a href="#p2022">Concurso anterior<small>edital 2022 e provas de 2023</small></a></nav>
 
 <div id="p2027" class="view">
@@ -629,7 +636,6 @@ button:disabled,input:disabled{cursor:default;opacity:.55}
 <div class="aval"><p>O programa específico mais minucioso: tributos na importação, mais de 15 regimes especiais, despacho, penalidades e processos. Vale 10 questões.</p><dl><div><dt>Extensão</dt><dd><span class="m" aria-hidden="true"><i style="width:100%"></i></span>5</dd></div><div><dt>Complexidade</dt><dd><span class="m" aria-hidden="true"><i style="width:80%"></i></span>4</dd></div><div><dt>Detalhe normativo</dt><dd><span class="m" aria-hidden="true"><i style="width:100%"></i></span>5</dd></div><div><dt>Carga por questão</dt><dd><span class="m" aria-hidden="true"><i style="width:62%"></i></span>3,1</dd></div><div class="tot"><dt>Índice de dificuldade</dt><dd>4,4 de 5</dd></div></dl></div>
 <div class="grupos"><details data-caiu="1"><summary><span>Jurisdição e controle de veículos</span><em class="sim">2 questões</em></summary><ul><li><span>Território aduaneiro</span></li><li><span>Portos, aeroportos, fronteiras e alfandegamento</span></li><li class=caiu><span>Recintos alfandegados e administração aduaneira</span><p><b>Q51</b> Precedência da atividade aduaneira · <em>gabarito E</em></p><p><b>Q60</b> Recintos aduaneiros · <em>gabarito B</em></p></li><li><span>Controle aduaneiro de veículos</span></li></ul></details><details data-caiu="1"><summary><span>Tributos no comércio exterior</span><em class="sim">4 questões</em></summary><ul><li class=caiu><span>II: incidência, fato gerador, base, cálculo, sujeitos, pagamento, restituição, isenções e imunidade</span><p><b>Q52</b> Imposto de Importação: momento do cálculo · <em>gabarito A</em></p><p><b>Q53</b> Contribuinte do Imposto de Importação · <em>gabarito B</em></p><p><b>Q57</b> II no retorno de mercadoria ao país · <em>gabarito D</em></p></li><li><span>IE: incidência, fato gerador, base, cálculo, pagamento, isenções e incentivos</span></li><li><span>IPI-Importação: elementos, isenções, imunidades e suspensão</span></li><li><span>PIS/Pasep e Cofins-Importação, inclusive cigarros</span></li><li><span>Cide-Combustíveis</span></li><li class=caiu><span>Taxa de Utilização do Siscomex</span><p><b>Q54</b> Taxa do Siscomex · <em>gabarito B</em></p></li></ul></details><details data-caiu="1"><summary><span>Regimes especiais</span><em class="sim">4 questões</em></summary><ul><li class="caiu"><span>Tema geral do tópico</span><p><b>Q55</b> Conceito de regime aduaneiro especial · <em>gabarito C</em></p><p><b>Q56</b> Regimes especiais e de áreas específicas · <em class="anul">anulada</em></p></li><li><span>Trânsito aduaneiro</span></li><li class=caiu><span>Admissão temporária, inclusive para aperfeiçoamento ativo</span><p><b>Q59</b> Admissão temporária · <em>gabarito E</em></p></li><li><span>Drawback</span></li><li><span>Entreposto aduaneiro e Recof</span></li><li><span>Recom</span></li><li><span>Exportação temporária, inclusive para aperfeiçoamento passivo</span></li><li class=caiu><span>Repetro, Repex e Reporto</span><p><b>Q58</b> Repex · <em>gabarito D</em></p></li><li><span>Loja franca</span></li><li><span>Depósitos especial, afiançado e alfandegado certificado</span></li></ul></details><details data-caiu="0"><summary><span>Áreas especiais</span><em class="nao">não caiu</em></summary><ul><li><span>Zona Franca de Manaus</span></li><li><span>Áreas de Livre Comércio</span></li><li><span>Zonas de Processamento de Exportação</span></li></ul></details><details data-caiu="0"><summary><span>Controle de mercadorias</span><em class="nao">não caiu</em></summary><ul><li><span>Despacho de importação e de exportação; casos especiais</span></li><li><span>Revisão aduaneira</span></li><li><span>Naufrágio e acidentes; abandono</span></li><li><span>Avaria, extravio e acréscimo; mercadorias idênticas</span></li><li><span>Tráfego postal e de cabotagem</span></li></ul></details><details data-caiu="0"><summary><span>Infrações e penalidades</span><em class="nao">não caiu</em></summary><ul><li><span>Perdimento, multas e sanções administrativas</span></li><li><span>Relevação de penalidades</span></li><li><span>Representação fiscal para fins penais</span></li><li><span>Infrações praticadas por órgãos da Administração</span></li></ul></details><details data-caiu="0"><summary><span>Crédito, processo e controle específico</span><em class="nao">não caiu</em></summary><ul><li><span>Lançamento, acréscimos, decadência, prescrição e termo de responsabilidade</span></li><li><span>Processos de exigência, perdimento, transporte rodoviário e sanções</span></li><li><span>Antidumping, direitos compensatórios e consulta</span></li><li><span>Destinação de mercadorias, controle de declarações e serviços aduaneiros</span></li><li><span>Fundaf</span></li></ul></details></div></article>
 
-<p><small>Página independente, sem vínculo com a Receita Federal ou a FGV.</small></p>
 </div>
 </div>
 <script>
