@@ -164,6 +164,25 @@ button.principal{background:var(--pri);color:var(--pri-fg);border-color:var(--pr
 .ciclo ol{max-width:44rem}
 @media (max-width:640px){.dias{grid-template-columns:repeat(4,minmax(0,1fr))}.abas a{flex-basis:9rem;font-size:.95rem;padding:.5rem .65rem}.ba button{padding:.45rem .7rem}
 .tm thead{display:none}.tm,.tm tbody{display:block}.tm tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .75rem;padding:.7rem;border-bottom:1px solid var(--ln)}.tm th{grid-column:1/-1}.tm th,.tm td{display:block;border:0;padding:0;text-align:left;white-space:normal;min-width:0}.tm td::before{content:attr(data-rot);display:block;font:700 .75rem var(--ft);color:var(--mu)}.tm select{width:100%}}
+.placar.quatro{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ajustes input{display:block;width:100%;margin-top:.2rem}
+.nav-sem select{flex:1 1 16rem;min-width:0}
+.tsim td{white-space:nowrap}.tsim th button{white-space:nowrap}.tsim tr.atual>*{background:var(--th)}
+.cfg-fix>summary{display:flex}.fx{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding:.45rem 0;border-top:1px solid var(--ln)}.fx strong{width:5.5rem;color:var(--tit)}.fx select{max-width:100%;min-width:0}.fx small{color:var(--mu)}
+button.chip{background:var(--th);font-size:.85rem;padding:.3rem .6rem}
+button.mais{width:100%;margin-top:.5rem;font-size:.85rem;border-style:dashed}
+.dia.prova{border:2px solid var(--am)}
+dialog{width:min(44rem,calc(100vw - 24px));max-width:none;max-height:min(92vh,92dvh);padding:0;border:1px solid var(--ln);border-top:6px solid var(--am);background:var(--sf);color:var(--fg)}
+dialog::backdrop{background:rgba(3,10,25,.65)}
+dialog form{display:flex;flex-direction:column;gap:.75rem;padding:1rem;max-height:calc(min(92vh,92dvh) - 8px);box-sizing:border-box}
+dialog .ajustes{margin-top:0}dialog h3{margin:0}dialog .ctl{margin:0}
+#s-ed-assuntos{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}#s-ed-assuntos[hidden],#s-ed-lm[hidden]{display:none}
+.ed-busca{font-size:.85rem;font-weight:700;color:var(--tit)}.ed-busca input{display:block;width:100%;margin-top:.2rem}#s-ed-cont{margin:.35rem 0;font-size:.85rem;color:var(--mu)}
+#s-ed-lista{overflow:auto;min-height:7rem;flex:1 1 auto;border:1px solid var(--ln);padding:0 .6rem .5rem}
+#s-ed-lista fieldset{border:0;padding:0;margin:0;min-width:0}#s-ed-lista legend{font-weight:700;font-size:.9rem;padding:.6rem 0 .2rem;color:var(--tit)}
+.ed-it{display:flex;gap:.5rem;align-items:flex-start;padding:.3rem 0 .3rem calc(var(--k,0)*1.1rem);font-size:.9rem;line-height:1.4;cursor:pointer}.ed-it[hidden]{display:none}.ed-it input{margin:.2rem 0 0;flex:none;width:1.05rem;height:1.05rem}.ed-it span{min-width:0}.ed-it b{font:500 .78rem var(--fm)}.ed-it.pai{font-weight:700}.ed-it small{color:var(--mu)}
+@media (max-width:640px){.placar.quatro{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-sem select{order:-1;flex-basis:100%}
+.tsim thead{display:none}.tsim,.tsim tbody{display:block}.tsim tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem .6rem;padding:.6rem;border-bottom:1px solid var(--ln)}.tsim th,.tsim td{display:block;border:0;padding:0;text-align:left;white-space:normal;min-width:0}.tsim td::before{content:attr(data-rot);display:block;font:700 .75rem var(--ft);color:var(--mu)}.tcob th{grid-column:1/-1}}
 </style>
 <div class="topo"><div>
 <h1>Raio-X do Edital: Auditor-Fiscal da Receita Federal</h1>
@@ -434,39 +453,68 @@ button.principal{background:var(--pri);color:var(--pri-fg);border-color:var(--pr
 </div>
 
 <div id="semana" class="view">
-<p>Informe quanto tempo você tem em cada dia e ajuste a importância das matérias. A ferramenta monta os blocos da semana, sugere os conteúdos pendentes do seu <a href="#plano">plano de estudo</a> e acompanha o que foi cumprido.</p>
+<p>Escolha a disciplina e o assunto de cada dia ou deixe a ferramenta sugerir, e simule todas as semanas até a prova. Os assuntos e o seu progresso vêm do <a href="#plano">plano de estudo</a>.</p>
 <p id="s-salvo" class="salvo" role="status">Carregando seu planejamento…</p>
+<div class="placar quatro">
+<div><strong id="s-dias">–</strong><span>Dias até a prova</span></div>
+<div><strong id="s-nsem">–</strong><span>Semanas de estudo</span></div>
+<div class="e"><strong id="s-htot">–</strong><span>Horas previstas até a prova</span></div>
+<div class="r"><strong id="s-visto">–</strong><span>Programa visto até a prova</span></div>
+</div>
+<p><button type="button" id="s-ir">Ir para a semana de estudos</button></p>
 
-<h2>1. Seu tempo</h2>
+<h2>1. Prova e tempo disponível</h2>
+<div class="ajustes">
+<label>Data da prova<input type="date" id="s-prova" disabled></label>
+<label>Começar a estudar em<input type="date" id="s-inicio" disabled></label>
+<label>Reta final só de revisão<select id="s-reta" disabled><option value="0">Sem reta final</option><option value="1">Última semana</option><option value="2">Últimas 2 semanas</option><option value="3">Últimas 3 semanas</option><option value="4">Últimas 4 semanas</option></select></label>
+</div>
+<p><small>A data de 07/03/2027 é a referência inicial desta simulação, não uma confirmação do edital. Altere-a se o cronograma oficial for outro.</small></p>
 <fieldset class="dias"><legend>Horas de estudo em cada dia</legend>
 <label><span>Seg</span><input type="number" min="0" max="14" step="0.5" inputmode="decimal" data-dia="0" disabled></label><label><span>Ter</span><input type="number" min="0" max="14" step="0.5" inputmode="decimal" data-dia="1" disabled></label><label><span>Qua</span><input type="number" min="0" max="14" step="0.5" inputmode="decimal" data-dia="2" disabled></label><label><span>Qui</span><input type="number" min="0" max="14" step="0.5" inputmode="decimal" data-dia="3" disabled></label><label><span>Sex</span><input type="number" min="0" max="14" step="0.5" inputmode="decimal" data-dia="4" disabled></label><label><span>Sáb</span><input type="number" min="0" max="14" step="0.5" inputmode="decimal" data-dia="5" disabled></label><label><span>Dom</span><input type="number" min="0" max="14" step="0.5" inputmode="decimal" data-dia="6" disabled></label>
 </fieldset>
 <div class="ajustes">
 <label>Duração do bloco<select id="s-bloco"><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 hora</option><option value="90">1 h 30 min</option></select></label>
 <label>Revisão e questões<select id="s-rev"><option value="0">Nenhum bloco</option><option value="10">Cerca de 10% dos blocos</option><option value="20">Cerca de 20% dos blocos</option><option value="30">Cerca de 30% dos blocos</option><option value="40">Cerca de 40% dos blocos</option></select></label>
-<label>Matérias por semana<select id="s-max"><option value="4">Até 4</option><option value="6">Até 6</option><option value="8">Até 8</option><option value="10">Até 10</option><option value="15">Todas as 15</option></select></label>
-<label>Conteúdos por bloco<select id="s-qtd"><option value="1">1 item</option><option value="2">2 itens</option><option value="3">3 itens</option></select></label>
+<label>Disciplinas por semana<select id="s-max"><option value="4">Até 4</option><option value="6">Até 6</option><option value="8">Até 8</option><option value="10">Até 10</option><option value="15">Todas as 15</option></select></label>
+<label>Assuntos por bloco<select id="s-qtd"><option value="1">1 item</option><option value="2">2 itens</option><option value="3">3 itens</option><option value="4">4 itens</option><option value="5">5 itens</option><option value="6">6 itens</option></select></label>
 <label>Sugerir primeiro<select id="s-ordem"><option value="prog">Na ordem do programa</option><option value="2023">Itens cobrados em 2023</option></select></label>
 </div>
 <p id="s-total" aria-live="polite"></p>
 
-<h2>2. Suas matérias</h2>
-<details class="am cfg-mat"><summary><span>Ajustar relevância e domínio das 15 matérias</span></summary>
+<h2>2. Disciplinas</h2>
+<details class="am cfg-fix"><summary><span>Fixar disciplinas por dia da semana</span></summary>
+<p>Escolha o que estudar em cada dia. Havendo mais de uma disciplina, os blocos do dia se alternam entre elas, e os assuntos avançam em ordem. Dias sem escolha seguem a distribuição automática. Vale para as semanas ainda não salvas.</p>
+<div id="s-fix"></div>
+</details>
+<details class="am cfg-mat"><summary><span>Ajustar relevância e domínio das 15 disciplinas</span></summary>
 <p>A sugestão inicial dá relevância 4 às específicas e 3 às básicas, porque em 2022 a prova discursiva cobrava só conhecimentos específicos. Os pesos de 2027 não foram definidos no material analisado, então ajuste como preferir. A coluna de 2023 serve de referência e conta as questões ligadas a itens do programa de 2027, incluídas as anuladas e as discursivas.</p>
 <div class="tab"><table class="tm">
-<thead><tr><th>Matéria</th><th class="num">Questões de 2023</th><th>Dificuldade</th><th>Relevância</th><th>Seu domínio</th><th class="num">Parte do estudo</th></tr></thead>
+<thead><tr><th>Disciplina</th><th class="num">Questões de 2023</th><th>Dificuldade</th><th>Relevância</th><th>Seu domínio</th><th class="num">Parte do estudo</th></tr></thead>
 <tbody>
 <tr data-slug="portugues" data-padrao="3"><th scope="row">Língua Portuguesa<small>Módulo I · básicos</small></th><td class="num" data-rot="Questões de 2023">10</td><td data-rot="Dificuldade"><span class="nv n2"><i aria-hidden="true"><b class=on></b><b class=on></b><b></b><b></b></i>Média</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Língua Portuguesa" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Língua Portuguesa" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="ingles" data-padrao="3"><th scope="row">Língua Inglesa<small>Módulo I · básicos</small></th><td class="num" data-rot="Questões de 2023">8</td><td data-rot="Dificuldade"><span class="nv n1"><i aria-hidden="true"><b class=on></b><b></b><b></b><b></b></i>Baixa</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Língua Inglesa" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Língua Inglesa" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="rlm" data-padrao="3"><th scope="row">Raciocínio Lógico-Matemático e Estatística<small>Módulo I · básicos</small></th><td class="num" data-rot="Questões de 2023">14</td><td data-rot="Dificuldade"><span class="nv n3"><i aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b></b></i>Alta</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Raciocínio Lógico-Matemático e Estatística" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Raciocínio Lógico-Matemático e Estatística" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="dconst" data-padrao="3"><th scope="row">Direito Constitucional<small>Módulo I · básicos</small></th><td class="num" data-rot="Questões de 2023">8</td><td data-rot="Dificuldade"><span class="nv n3"><i aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b></b></i>Alta</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Direito Constitucional" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Direito Constitucional" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="dadm" data-padrao="3"><th scope="row">Direito Administrativo<small>Módulo I · básicos</small></th><td class="num" data-rot="Questões de 2023">9</td><td data-rot="Dificuldade"><span class="nv n3"><i aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b></b></i>Alta</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Direito Administrativo" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Direito Administrativo" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="economia" data-padrao="3"><th scope="row">Economia e Finanças Públicas<small>Módulo I · básicos</small></th><td class="num" data-rot="Questões de 2023">6</td><td data-rot="Dificuldade"><span class="nv n3"><i aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b></b></i>Alta</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Economia e Finanças Públicas" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Economia e Finanças Públicas" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="adm" data-padrao="3"><th scope="row">Administração Geral e Pública<small>Módulo I · básicos</small></th><td class="num" data-rot="Questões de 2023">8</td><td data-rot="Dificuldade"><span class="nv n1"><i aria-hidden="true"><b class=on></b><b></b><b></b><b></b></i>Baixa</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Administração Geral e Pública" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Administração Geral e Pública" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="dados" data-padrao="3"><th scope="row">Fluência em Dados<small>Módulo I · básicos</small></th><td class="num" data-rot="Questões de 2023">10</td><td data-rot="Dificuldade"><span class="nv n3"><i aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b></b></i>Alta</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Fluência em Dados" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Fluência em Dados" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="contabilidade" data-padrao="4"><th scope="row">Contabilidade Geral e Avançada<small>Módulo II · específicos</small></th><td class="num" data-rot="Questões de 2023">6</td><td data-rot="Dificuldade"><span class="nv n4"><i aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b class=on></b></i>Muito alta</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Contabilidade Geral e Avançada" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Contabilidade Geral e Avançada" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="auditoria" data-padrao="4"><th scope="row">Auditoria<small>Módulo II · específicos</small></th><td class="num" data-rot="Questões de 2023">9</td><td data-rot="Dificuldade"><span class="nv n3"><i aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b></b></i>Alta</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Auditoria" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Auditoria" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="dtrib" data-padrao="4"><th scope="row">Direito Tributário<small>Módulo II · específicos</small></th><td class="num" data-rot="Questões de 2023">11</td><td data-rot="Dificuldade"><span class="nv n3"><i aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b></b></i>Alta</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Direito Tributário" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Direito Tributário" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="dprev" data-padrao="4"><th scope="row">Direito Previdenciário<small>Módulo II · específicos</small></th><td class="num" data-rot="Questões de 2023">8</td><td data-rot="Dificuldade"><span class="nv n3"><i aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b></b></i>Alta</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Direito Previdenciário" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Direito Previdenciário" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="legtrib" data-padrao="4"><th scope="row">Legislação Tributária<small>Módulo II · específicos</small></th><td class="num" data-rot="Questões de 2023">9</td><td data-rot="Dificuldade"><span class="nv n4"><i aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b class=on></b></i>Muito alta</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Legislação Tributária" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Legislação Tributária" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="comint" data-padrao="4"><th scope="row">Comércio Internacional<small>Módulo II · específicos</small></th><td class="num" data-rot="Questões de 2023">7</td><td data-rot="Dificuldade"><span class="nv n2"><i aria-hidden="true"><b class=on></b><b class=on></b><b></b><b></b></i>Média</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Comércio Internacional" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Comércio Internacional" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr><tr data-slug="legadu" data-padrao="4"><th scope="row">Legislação Aduaneira<small>Módulo II · específicos</small></th><td class="num" data-rot="Questões de 2023">9</td><td data-rot="Dificuldade"><span class="nv n4"><i aria-hidden="true"><b class=on></b><b class=on></b><b class=on></b><b class=on></b></i>Muito alta</span></td><td data-rot="Relevância"><select class="s-peso" aria-label="Relevância de Legislação Aduaneira" disabled><option value="0">Deixar de fora</option><option value="1">1 · mínima</option><option value="2">2 · baixa</option><option value="3">3 · média</option><option value="4">4 · alta</option><option value="5">5 · máxima</option></select></td><td data-rot="Seu domínio"><select class="s-nivel" aria-label="Seu domínio em Legislação Aduaneira" disabled><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></td><td class="num parte" data-rot="Parte do estudo"></td></tr>
 </tbody></table></div>
 <p><button type="button" id="s-sugestao">Voltar à sugestão inicial</button></p>
 </details>
 
-<div class="ctl acoes"><label id="s-quando-l">Começar <select id="s-quando"><option value="atual">nesta semana, a partir de hoje</option><option value="prox">na próxima semana, completa</option></select></label><button type="button" id="s-gerar" class="principal">Montar minha semana</button><button type="button" id="s-prox" hidden>Planejar a semana seguinte</button></div>
+<h2>3. Simulação até a prova</h2>
+<p id="s-veredito" class="aviso" aria-live="polite"></p>
+<details class="am" id="s-d-semanas" open><summary><span>Semana a semana</span></summary>
+<div class="tab"><table class="tsim"><thead><tr><th>Semana</th><th>Fase</th><th class="num">Horas</th><th class="num">Itens novos</th><th class="num">Programa visto</th><th>Situação</th></tr></thead><tbody id="s-sim-linhas"></tbody></table></div>
+</details>
+<details class="am"><summary><span>Cobertura por disciplina</span></summary>
+<div class="tab"><table class="tsim tcob"><thead><tr><th>Disciplina</th><th class="num">Itens</th><th class="num">Vistos hoje</th><th class="num">Até a prova</th><th class="num">Sem previsão</th><th>Conclui em</th></tr></thead><tbody id="s-cob"></tbody></table></div>
+</details>
+<p><button type="button" id="s-limpar" hidden>Voltar as semanas futuras ao automático</button></p>
+
 <div id="s-confirma" class="aviso" hidden><p id="s-confirma-txt"></p><div class="ctl"><button type="button" id="s-sim">Confirmar</button><button type="button" id="s-nao">Cancelar</button></div></div>
-<p id="s-msg" role="status"></p>
 
 <div id="s-semana" hidden>
-<h2 id="s-titulo">3. Sua semana</h2>
+<h2>4. Semana de estudos</h2>
+<div class="ctl nav-sem"><button type="button" id="s-ant" aria-label="Semana anterior">‹ Anterior</button><select id="s-sel" aria-label="Escolher a semana"></select><button type="button" id="s-seg" aria-label="Próxima semana">Seguinte ›</button></div>
+<h3 id="s-titulo"></h3>
+<p id="s-situacao"></p>
+<div class="ctl"><button type="button" id="s-fixar" class="principal">Salvar esta semana</button><button type="button" id="s-auto">Voltar ao automático</button><button type="button" id="s-vazia">Esvaziar para montar do zero</button></div>
 <div class="placar">
 <div class="e"><strong id="s-feitos">0</strong><span>Blocos feitos</span></div>
 <div class="e"><strong id="s-horas">0</strong><span>Horas cumpridas</span></div>
@@ -476,22 +524,39 @@ button.principal{background:var(--pri);color:var(--pri-fg);border-color:var(--pr
 <div class="ctl" role="group" aria-label="Forma de ver a semana"><button type="button" data-vs="dia" aria-pressed="true">Por dia</button><button type="button" data-vs="ciclo" aria-pressed="false">Ciclo, sem dia fixo</button></div>
 <p id="s-dica"></p>
 <div id="s-grade"></div>
-<h3 class="turno">Distribuição por matéria</h3>
-<div class="tab"><table><thead><tr><th>Matéria</th><th class="num">Blocos feitos</th><th class="num">Tempo previsto</th></tr></thead><tbody id="s-dist"></tbody></table></div>
-<p id="s-fora"></p>
+<h3 class="turno">Distribuição por disciplina nesta semana</h3>
+<div class="tab"><table><thead><tr><th>Disciplina</th><th class="num">Blocos feitos</th><th class="num">Tempo previsto</th></tr></thead><tbody id="s-dist"></tbody></table></div>
 </div>
 
 <div id="s-hist" hidden><h3 class="turno">Semanas anteriores</h3>
 <div class="tab"><table><thead><tr><th>Semana de</th><th class="num">Blocos</th><th class="num">Horas</th><th class="num">Cumprido</th></tr></thead><tbody id="s-linhas"></tbody></table></div></div>
 
-<h2>Como a distribuição é feita</h2>
+<h2>Como a simulação é feita</h2>
 <ul class="notas">
-<li><strong>Parte de cada matéria:</strong> relevância, multiplicada pelo domínio (iniciante pesa mais, avançado pesa menos) e pela dificuldade preliminar da aba 2027.</li>
-<li><strong>Rodízio:</strong> quando há mais matérias ativas que o limite semanal, as que ficam de fora acumulam prioridade para as semanas seguintes.</li>
-<li><strong>Frequência:</strong> havendo blocos suficientes, cada matéria escolhida aparece pelo menos duas vezes. A mesma matéria não se repete no dia enquanto houver outra disponível.</li>
-<li><strong>Revisão:</strong> os blocos são espalhados pela semana e retomam o que foi previsto desde a revisão anterior.</li>
+<li><strong>Premissa:</strong> considera que você cumprirá todos os blocos de hoje em diante. Blocos de dias passados não marcados como feitos voltam para a fila.</li>
+<li><strong>Parte de cada disciplina:</strong> relevância, multiplicada pelo domínio (iniciante pesa mais, avançado pesa menos) e pela dificuldade preliminar da aba 2027. As que ficam de fora numa semana ganham prioridade depois. O limite semanal pode ser ultrapassado quando as escolhidas têm pouco conteúdo restante.</li>
+<li><strong>Assuntos:</strong> avançam pelos itens ainda não vistos. Disciplina concluída deixa de receber estudo novo e volta na reta final, salvo se você a incluir antes.</li>
+<li><strong>Revisão:</strong> parte dos blocos retoma o que veio antes. Na reta final, todos são de revisão e questões.</li>
+<li><strong>Semanas salvas:</strong> ao editar, marcar ou salvar uma semana, ela fica como está. As outras continuam se ajustando.</li>
 </ul>
-<p><small>É um ponto de partida para organizar a rotina, não uma garantia de cobrir o programa até a prova. As horas contam blocos marcados como feitos; não há cronômetro.</small></p>
+<p><small>“Visto” significa item já marcado no plano ou previsto em um bloco; não mede aprendizado, e os itens têm tamanhos muito diferentes. As horas cumpridas contam blocos marcados como feitos; não há cronômetro.</small></p>
+
+<dialog id="s-editor" aria-labelledby="s-ed-titulo">
+<form method="dialog" id="s-ed-form">
+<h3 id="s-ed-titulo">Bloco de estudo</h3>
+<div class="ajustes">
+<label>Dia<select id="s-ed-dia"></select></label>
+<label>Tipo<select id="s-ed-tipo"><option value="e">Estudo</option><option value="v">Revisão da disciplina</option><option value="r">Revisão e questões em geral</option></select></label>
+<label id="s-ed-lm">Disciplina<select id="s-ed-mat"></select></label>
+</div>
+<div id="s-ed-assuntos">
+<label class="ed-busca">Assuntos<input type="search" id="s-ed-busca" placeholder="Filtrar por palavra ou número"></label>
+<p id="s-ed-cont" aria-live="polite"></p>
+<div id="s-ed-lista"></div>
+</div>
+<div class="ctl"><button type="submit" class="principal">Guardar bloco</button><button type="button" id="s-ed-cancelar">Cancelar</button><button type="button" id="s-ed-remover">Remover bloco</button></div>
+</form>
+</dialog>
 
 </div>
 
@@ -881,162 +946,300 @@ pintar();PLANO.emitir('docs',por,snap.metadata.fromCache)},()=>{clearTimeout(esp
 })();
 
 (()=>{
-const el=id=>document.getElementById(id),LOCAL='afrfb-semana-2027',DIAS=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
-const mats=$('#semana .tm tbody tr').map((tr,ordem)=>{const slug=tr.dataset.slug,pm=el('pl-'+slug),folhas=[...pm.querySelectorAll('.folha')];
-return{slug,tr,ordem,padrao:+tr.dataset.padrao,idx:+pm.dataset.d,nome:tr.cells[0].firstChild.textContent,folhas,porH:new Map(folhas.map(f=>[f.dataset.h,f]))}});
-const porSlug=new Map(mats.map(m=>[m.slug,m]));
-const PADRAO=()=>({h:[3,3,3,3,3,5,0],bloco:60,rev:20,max:8,qtd:2,ordem:'prog',m:{}});
-let cfg=PADRAO(),sem=null,hist=[],pronto=false,col=null,vista='dia',pendente=null;
+const el=id=>document.getElementById(id),LOCAL='afrfb-semana-2027',PROVA='2027-03-07',DIAS=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+const mats=$('#semana .tm tbody tr').map((tr,ordem)=>{const slug=tr.dataset.slug,pm=el('pl-'+slug),itens=[];
+const grupos=[...pm.querySelectorAll('.pg')].map(g=>({nome:g.querySelector('summary span').textContent,linhas:[...g.querySelectorAll('li')].map(li=>{
+const p=li.querySelector('.pt'),x={h:li.dataset.h||null,n:p.querySelector('b').textContent,t:p.lastChild.textContent.trim(),a:!!p.querySelector('.t23'),k:+li.style.getPropertyValue('--k')||0,el:li};if(x.h)itens.push(x);return x})}));
+return{slug,tr,ordem,grupos,itens,porH:new Map(itens.map(x=>[x.h,x])),padrao:+tr.dataset.padrao,idx:+pm.dataset.d,nome:tr.cells[0].firstChild.textContent}});
+const porSlug=new Map(mats.map(m=>[m.slug,m])),TOTAL=mats.reduce((a,m)=>a+m.itens.length,0);
+const PADRAO=()=>({h:[3,3,3,3,3,5,0],bloco:60,rev:20,max:8,qtd:2,ordem:'prog',m:{},prova:PROVA,inicio:'',reta:2,fix:DIAS.map(()=>[])});
+let cfg=PADRAO(),sems=new Map(),antiga=null,hist=[],pronto=false,col=null,vista='dia',pendente=null,sel=null,sim=null,edicao=null,adiar=0;
 
 /* datas locais, sem fuso */
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const data=s=>{const [a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d)};
 const soma=(s,n)=>{const d=data(s);d.setDate(d.getDate()+n);return iso(d)};
-const segunda=()=>{const h=new Date();return soma(iso(h),-((h.getDay()+6)%7))};
-const curta=s=>s.slice(8)+'/'+s.slice(5,7);
+const entre=(a,b)=>Math.round((data(b)-data(a))/864e5);
+const segundaDe=s=>soma(s,-((data(s).getDay()+6)%7));
+const agora=()=>iso(new Date()),segunda=()=>segundaDe(agora());
+const curta=s=>s.slice(8)+'/'+s.slice(5,7),longa=s=>curta(s)+'/'+s.slice(0,4);
+const ehData=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&iso(data(s))===s;
 const horas=min=>{const h=Math.floor(min/60),m=Math.round(min%60);return h?h+' h'+(m?' '+m+' min':''):m+' min'};
 const plural=(n,um,varios)=>n+' '+(n===1?um:varios);
+const pct=(a,b)=>b?Math.floor(a*100/b):0;
 
 /* leitura defensiva do que foi salvo */
 const num=(v,min,max,p)=>typeof v==='number'&&v>=min&&v<=max?v:p;
 const um=(v,l,p)=>l.includes(v)?v:p;
 function lerCfg(d){const c=PADRAO();if(d){if(Array.isArray(d.h)&&d.h.length===7)c.h=d.h.map(x=>num(x,0,14,0));
-c.bloco=um(d.bloco,[30,45,60,90],60);c.rev=um(d.rev,[0,10,20,30,40],20);c.max=um(d.max,[4,6,8,10,15],8);c.qtd=um(d.qtd,[1,2,3],2);c.ordem=um(d.ordem,['prog','2023'],'prog');
+c.bloco=um(d.bloco,[30,45,60,90],60);c.rev=um(d.rev,[0,10,20,30,40],20);c.max=um(d.max,[4,6,8,10,15],8);c.qtd=um(d.qtd,[1,2,3,4,5,6],2);c.ordem=um(d.ordem,['prog','2023'],'prog');
+if(ehData(d.prova))c.prova=d.prova;if(ehData(d.inicio))c.inicio=d.inicio;c.reta=um(d.reta,[0,1,2,3,4],2);
+if(d.fix)c.fix=DIAS.map((_,i)=>{const l=d.fix['d'+i];return Array.isArray(l)?[...new Set(l.filter(s=>porSlug.has(s)))]:[]});
 if(d.m)for(const m of mats){const v=d.m[m.slug];if(Array.isArray(v))c.m[m.slug]=[um(v[0],[0,1,2,3,4,5],m.padrao),um(v[1],[1,2,3],2)]}}cfg=c}
-function lerCred(o){const r={};for(const m of mats)if(o&&typeof o[m.slug]==='number'&&isFinite(o[m.slug]))r[m.slug]=o[m.slug];return r}
-function lerSem(d){sem=null;if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d.ini)||!Array.isArray(d.b))return;
-const b=d.b.filter(x=>x&&x.d>=0&&x.d<7&&Number.isInteger(x.d)&&(x.t==='r'||x.t==='e'&&porSlug.has(x.s))).slice(0,300)
-.map(x=>x.t==='r'?{d:x.d,t:'r',f:x.f?1:0}:{d:x.d,t:'e',s:x.s,i:Array.isArray(x.i)?x.i.filter(h=>porSlug.get(x.s).porH.has(h)):[],f:x.f?1:0});
-sem={ini:d.ini,de:um(d.de,[0,1,2,3,4,5,6],0),bloco:um(d.bloco,[30,45,60,90],60),sig:String(d.sig||''),c0:lerCred(d.c0),c:lerCred(d.c),b}}
-function lerHist(d){hist=d&&Array.isArray(d.s)?d.s.filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.ini)&&x.t>0&&x.f>=0&&x.min>=0).slice(0,26):[]}
-const DOCS={config:{ler:lerCfg,dados:()=>cfg},atual:{ler:lerSem,dados:()=>sem||{}},hist:{ler:lerHist,dados:()=>({s:hist})}};
+/* listas dentro de listas não são aceitas pelo banco: a grade fixa vai como objeto */
+const dadosCfg=()=>({...cfg,fix:Object.fromEntries(cfg.fix.map((l,i)=>['d'+i,l]))});
+function lerSem(d){if(!d||!ehData(d.ini)||!Array.isArray(d.b))return null;
+const b=d.b.filter(x=>x&&Number.isInteger(x.d)&&x.d>=0&&x.d<7&&(x.t==='r'||(x.t==='e'||x.t==='v')&&porSlug.has(x.s))).slice(0,300)
+.map(x=>x.t==='r'?{d:x.d,t:'r',f:x.f?1:0}:{d:x.d,t:x.t,s:x.s,i:Array.isArray(x.i)?x.i.filter(h=>porSlug.get(x.s).porH.has(h)):[],f:x.f?1:0});
+b.sort((a,z)=>a.d-z.d);return{ini:segundaDe(d.ini),de:um(d.de,[0,1,2,3,4,5,6],0),bloco:um(d.bloco,[30,45,60,90],60),b}}
+function porSemana(ini,d){const s=lerSem(d);if(s&&s.ini===ini)sems.set(ini,s);else sems.delete(ini)}
+function lerHist(d){hist=d&&Array.isArray(d.s)?d.s.filter(x=>x&&ehData(x.ini)&&x.t>0&&x.f>=0&&x.min>=0).slice(0,60):[]}
+const dados=k=>k==='config'?dadosCfg():k==='hist'?{s:hist}:k==='atual'?(antiga||{}):(sems.get(k.slice(2))||{});
 
 /* armazenamento: mesmo banco privado do plano de estudo; sem ele, o navegador */
 const status=(t,erro)=>{const s=el('s-salvo');s.textContent=t;s.classList.toggle('erro',!!erro)};
 const sujos=new Set(),ocupados=new Set();let relogio=0,falhou=false;
 async function enviar(k){if(ocupados.has(k))return;ocupados.add(k);
-while(sujos.has(k)){sujos.delete(k);const d=JSON.parse(JSON.stringify(DOCS[k].dados()));
+while(sujos.has(k)){sujos.delete(k);const d=JSON.parse(JSON.stringify(dados(k)));
 try{try{await col.doc('semana-'+k).set(d)}catch(e){if(e&&e.code!=='unavailable')throw e;await new Promise(r=>setTimeout(r,800+Math.random()*800));await col.doc('semana-'+k).set(d)}}
 catch(e){sujos.add(k);falhou=true;break}}
 ocupados.delete(k);
 if(!ocupados.size){if(falhou){status('Não foi possível salvar as últimas alterações. Mantenha a página aberta. Se persistir, seu acesso pode ser somente de leitura. ',true);
 const b=document.createElement('button');b.type='button';b.textContent='Tentar salvar de novo';b.onclick=()=>salvar();el('s-salvo').appendChild(b)}else if(!sujos.size)status('Planejamento salvo na sua conta.')}}
-function salvar(...chaves){if(!col){try{localStorage.setItem(LOCAL,JSON.stringify(Object.fromEntries(Object.keys(DOCS).map(k=>[k,DOCS[k].dados()]))));status('Salvo somente neste navegador. Outros aparelhos não verão este planejamento.')}
+function salvar(...chaves){if(!col){try{localStorage.setItem(LOCAL,JSON.stringify({config:dadosCfg(),hist:{s:hist},atual:antiga||{},semanas:Object.fromEntries(sems)}));status('Salvo somente neste navegador. Outros aparelhos não verão este planejamento.')}
 catch(e){status('Não é possível salvar nesta visualização: o planejamento se perde ao fechar a página.',true)}return}
 chaves.forEach(k=>sujos.add(k));status('Salvando…');clearTimeout(relogio);relogio=setTimeout(()=>{falhou=false;[...sujos].forEach(enviar)},600)}
 addEventListener('beforeunload',e=>{if(sujos.size||ocupados.size){e.preventDefault();e.returnValue=''}});
+/* a semana guardada pela versão anterior passa a ser uma semana salva como as outras */
+function migrar(docs){if(!antiga)return;const ini=antiga.ini,k='w-'+ini;
+if(!docs){if(!sems.has(ini))sems.set(ini,antiga);antiga=null;salvar();return}
+if(!docs['semana-'+k]){if(!sems.has(ini))sems.set(ini,antiga);if(!sujos.has(k)&&!ocupados.has(k))salvar(k)}
+else if(!sujos.has(k)&&!ocupados.has(k)){antiga=null;salvar('atual')}}
 
-/* distribuição */
+/* simulação */
 const peso=m=>cfg.m[m.slug]?cfg.m[m.slug][0]:m.padrao;
 const nivel=m=>cfg.m[m.slug]?cfg.m[m.slug][1]:2;
 const nota=m=>peso(m)*[0,1.3,1,.7][nivel(m)]*(1+(m.idx-3)*.15);
-const diaHoje=()=>(new Date().getDay()+6)%7;
-const capacidade=de=>cfg.h.map((x,d)=>d<de?0:Math.floor(x*60/cfg.bloco+1e-9));
-function contas(de=0){const cap=capacidade(de),T=cap.reduce((a,b)=>a+b,0),R=T>1?Math.min(T-1,Math.round(T*cfg.rev/100)):0;return{cap,T,R,E:T-R}}
-const assinatura=()=>JSON.stringify([cfg.h,cfg.bloco,cfg.rev,cfg.max,cfg.qtd,cfg.ordem,mats.map(m=>[peso(m),nivel(m)])]);
-const nova=()=>!sem||sem.ini<segunda();
-function alvo(){if(!nova())return{ini:sem.ini,de:sem.de};return el('s-quando').value==='prox'?{ini:soma(segunda(),7),de:0}:{ini:segunda(),de:diaHoje()}}
-function montar(ini,c0,de){const{cap,T,R,E}=contas(de),ativas=mats.filter(m=>nota(m)>0),tot=ativas.reduce((a,m)=>a+nota(m),0);
-const cred={};ativas.forEach(m=>cred[m.slug]=Math.max(-E,Math.min(E,c0[m.slug]||0))+E*nota(m)/tot);
-const K=Math.min(cfg.max,E,ativas.length),esc=[...ativas].sort((a,b)=>cred[b.slug]-cred[a.slug]||nota(b)-nota(a)||a.ordem-b.ordem).slice(0,K);
-const min=E>=2*K?2:1,te=esc.reduce((a,m)=>a+nota(m),0),resto=E-K*min,n={};
-const cotas=esc.map(m=>{const q=resto*nota(m)/te;n[m.slug]=min+Math.floor(q);return[m,q%1]});
-let sobra=E-esc.reduce((a,m)=>a+n[m.slug],0);cotas.sort((a,b)=>b[1]-a[1]||a[0].ordem-b[0].ordem).forEach(([m])=>{if(sobra>0){n[m.slug]++;sobra--}});
-const c={...cred};esc.forEach(m=>c[m.slug]-=n[m.slug]);
-const fila={};esc.forEach(m=>{let l=m.folhas.filter(f=>f.dataset.st==='p');if(!l.length)l=m.folhas.filter(f=>f.dataset.st==='e');
-if(cfg.ordem==='2023')l=[...l].sort((a,b)=>!!b.querySelector('.t23')-!!a.querySelector('.t23'));fila[m.slug]=l.map(f=>f.dataset.h)});
+const capacidade=(de,ate)=>cfg.h.map((x,d)=>d<de||d>=ate?0:Math.floor(x*60/cfg.bloco+1e-9));
+const revisoesDe=T=>T>1?Math.min(T-1,Math.round(T*cfg.rev/100)):0;
+const ordenar=l=>cfg.ordem==='2023'?[...l].sort((a,b)=>b.a-a.a):l;
+/* próximos itens já vistos de uma disciplina, em rodízio, começando pelos cobrados em 2023 */
+function paraRevisar(m,e){const l=m.itens.filter(x=>e.visto.get(m.slug).has(x.h)).sort((a,b)=>b.a-a.a),k=Math.min(cfg.qtd*3,l.length),p=e.giro[m.slug]||0;
+e.giro[m.slug]=p+k;return Array.from({length:k},(_,i)=>l[(p+i)%l.length].h)}
+function montar(ini,de,ate,reta,e){const cap=capacidade(de,ate),T=cap.reduce((a,b)=>a+b,0),R=revisoesDe(T);
 const vagas=[];cap.forEach((q,d)=>{for(let i=0;i<q;i++)vagas.push(d)});
 const revisoes=new Set();for(let k=0;k<R;k++)revisoes.add(Math.floor((k+1)*T/R)-1);
-const falta={...n},cur={},usadas=cap.map(()=>new Set());
+const fila=new Map(mats.map(m=>[m.slug,ordenar(m.itens.filter(x=>!e.visto.get(m.slug).has(x.h)&&!e.reservado.get(m.slug).has(x.h))).map(x=>x.h)]));
+/* disciplinas fixadas no dia */
+const fixo={},nFixo={},vez=cap.map(()=>0),livresIdx=[];
+vagas.forEach((d,i)=>{if(revisoes.has(i))return;const l=cfg.fix[d];if(l.length){const s=l[vez[d]++%l.length];fixo[i]=s;nFixo[s]=(nFixo[s]||0)+1}else livresIdx.push(i)});
+const E=T-R,Ef=livresIdx.length,ativas=mats.filter(m=>nota(m)>0);
+const soRevisao=reta||!ativas.some(m=>fila.get(m.slug).length);
+const teto=m=>soRevisao?1e9:Math.max(0,Math.ceil(fila.get(m.slug).length/cfg.qtd)-(nFixo[m.slug]||0));
+let pool=ativas.filter(m=>teto(m)>0);
+if(soRevisao){const v=ativas.filter(m=>e.visto.get(m.slug).size);pool=v.length?v:ativas}
+const tot=pool.reduce((a,m)=>a+nota(m),0),cred={};pool.forEach(m=>cred[m.slug]=Math.max(-E,Math.min(E,e.cred[m.slug]||0))+E*nota(m)/tot-(nFixo[m.slug]||0));
+pool.sort((a,b)=>cred[b.slug]-cred[a.slug]||nota(b)-nota(a)||a.ordem-b.ordem);
+const K=Math.min(cfg.max,Ef,pool.length),esc=pool.slice(0,K),espera=pool.slice(K),min=Ef>=2*K?2:1,n={};let resta=Ef;
+esc.forEach(m=>{n[m.slug]=Math.min(min,teto(m),resta);resta-=n[m.slug]});
+while(resta>0){const c=esc.filter(m=>n[m.slug]<teto(m));if(!c.length){const m=espera.shift();if(!m)break;esc.push(m);n[m.slug]=0;continue}
+const te=esc.reduce((a,m)=>a+nota(m),0),falta=m=>Ef*nota(m)/te-n[m.slug],m=c.reduce((a,x)=>falta(x)>falta(a)?x:a);n[m.slug]++;resta--}
+const falta={...n},cur={},usadas=cap.map(()=>new Set()),soma_=esc.reduce((a,m)=>a+n[m.slug],0);
+Object.entries(fixo).forEach(([i,s])=>usadas[vagas[i]].add(s));
 const b=vagas.map((d,i)=>{if(revisoes.has(i))return{d,t:'r',f:0};
-esc.forEach(m=>cur[m.slug]=(cur[m.slug]||0)+n[m.slug]);
-const livres=esc.filter(m=>falta[m.slug]>0),novas=livres.filter(m=>!usadas[d].has(m.slug)),m=(novas.length?novas:livres).reduce((a,x)=>cur[x.slug]>cur[a.slug]?x:a);
-cur[m.slug]-=E;falta[m.slug]--;usadas[d].add(m.slug);return{d,t:'e',s:m.slug,i:fila[m.slug].splice(0,cfg.qtd),f:0}});
-return{ini,de,bloco:cfg.bloco,sig:assinatura(),c0,c,b}}
+let m=fixo[i]&&porSlug.get(fixo[i]);
+if(!m){esc.forEach(x=>cur[x.slug]=(cur[x.slug]||0)+n[x.slug]);const livres=esc.filter(x=>falta[x.slug]>0);if(!livres.length)return{d,t:'r',f:0};
+const novas=livres.filter(x=>!usadas[d].has(x.slug));m=(novas.length?novas:livres).reduce((a,x)=>cur[x.slug]>cur[a.slug]?x:a);cur[m.slug]-=soma_;falta[m.slug]--;usadas[d].add(m.slug)}
+if(!reta&&fila.get(m.slug).length){const l=fila.get(m.slug).splice(0,cfg.qtd);l.forEach(h=>e.visto.get(m.slug).add(h));return{d,t:'e',s:m.slug,i:l,f:0}}
+return{d,t:'v',s:m.slug,i:paraRevisar(m,e),f:0}});
+return{ini,de,bloco:cfg.bloco,b}}
+/* blocos que contam como cumpridos ou ainda por cumprir */
+const valem=s=>{const h=agora();return s.b.filter(x=>x.f||soma(s.ini,x.d)>=h)};
+function creditar(e,l){const todas=mats.filter(m=>nota(m)>0),abertas=todas.filter(m=>e.visto.get(m.slug).size<m.itens.length),ativas=abertas.length?abertas:todas,tot=ativas.reduce((a,m)=>a+nota(m),0),c={};l.forEach(x=>{if(x.s)c[x.s]=(c[x.s]||0)+1});
+const E=Object.values(c).reduce((a,b)=>a+b,0);ativas.forEach(m=>e.cred[m.slug]=Math.max(-60,Math.min(60,(e.cred[m.slug]||0)+E*nota(m)/tot-(c[m.slug]||0))))}
+function simular(){const hoje=agora(),atual=segunda(),prova=cfg.prova,passadas=[...sems.keys()].filter(k=>k<atual).sort();
+const e={visto:new Map(),reservado:new Map(),cred:{},giro:{}};
+mats.forEach(m=>{e.visto.set(m.slug,new Set(m.itens.filter(x=>x.el.dataset.st!=='p').map(x=>x.h)));e.reservado.set(m.slug,new Set())});
+passadas.forEach(k=>{const l=sems.get(k).b.filter(x=>x.f);l.forEach(x=>{if(x.t==='e')x.i.forEach(h=>e.visto.get(x.s).add(h))});creditar(e,l)});
+const hojeVisto=new Map(mats.map(m=>[m.slug,e.visto.get(m.slug).size])),visto0=[...hojeVisto.values()].reduce((a,b)=>a+b,0);
+const r={passadas,semanas:[],hojeVisto,visto0,final:visto0,minutos:0,vagas:0,conclui:{},estado:e,valida:prova>hoje};
+if(!r.valida)return r;
+const inicio=cfg.inicio>hoje?cfg.inicio:hoje,prim=[segundaDe(inicio),...[...sems.keys()].filter(k=>k>=atual)].sort()[0],ult=segundaDe(soma(prova,-1)),lista=[];
+for(let w=prim;w<=ult&&lista.length<110;w=soma(w,7))lista.push(w);
+lista.forEach(w=>{const s=sems.get(w);if(s)valem(s).forEach(x=>{if(x.t==='e'&&soma(w,x.d)<prova)x.i.forEach(h=>e.reservado.get(x.s).add(h))})});
+mats.forEach(m=>{if(e.visto.get(m.slug).size===m.itens.length)r.conclui[m.slug]='feito'});
+let acum=visto0;
+lista.forEach((w,k)=>{const reta=k>=lista.length-cfg.reta,de=Math.max(0,Math.min(7,entre(w,inicio))),ate=Math.max(0,Math.min(7,entre(w,prova))),salva=sems.has(w);
+const s=salva?sems.get(w):montar(w,de,ate,reta,e),l=(salva?valem(s):s.b).filter(x=>x.d<ate);
+l.forEach(x=>{if(x.t==='e')x.i.forEach(h=>e.visto.get(x.s).add(h))});creditar(e,l);
+const total=mats.reduce((a,m)=>a+e.visto.get(m.slug).size,0),novos=total-acum;acum=total;
+mats.forEach(m=>{if(!r.conclui[m.slug]&&e.visto.get(m.slug).size===m.itens.length)r.conclui[m.slug]=w});
+r.minutos+=l.length*s.bloco;if(!reta)r.vagas+=salva?l.filter(x=>x.t==='e').length:l.length-revisoesDe(l.length);
+r.semanas.push({ini:w,s,salva,reta,de,ate,novos,acum,min:l.length*s.bloco,n:k+1})});
+r.final=acum;return r}
 
 /* tela */
+function ver(w){sel=w;fechar();pintar();el('s-semana').scrollIntoView()}
 const no=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;return x};
 const botao=(txt,k,fn)=>{const b=no('button',null,txt);b.type='button';b.dataset.k=k;b.disabled=!pronto;b.onclick=fn;return b};
-const item=(m,h)=>{const f=m.porH.get(h),p=f.querySelector('.pt');return{f,n:p.querySelector('b').textContent,t:p.lastChild.textContent.trim(),a:!!p.querySelector('.t23'),st:f.dataset.st}};
+const linha=(...cels)=>{const tr=no('tr');cels.forEach((c,i)=>{const td=no(i?'td':'th',typeof c==='number'?'num':null);if(!i)td.scope='row';if(c instanceof Node)td.append(c);else td.textContent=c;tr.append(td)});return tr};
 const SIT={e:'estudado',r:'revisado'};
-function anteriores(i){const l=[];for(let j=i-1;j>=0&&sem.b[j].t==='e';j--)l.unshift(sem.b[j]);return l}
-function marcar(lista,v){PLANO.marcar(lista.map(f=>[f,v]))}
-function bloco(x,i,extra){const li=no('li','bl '+x.t+(x.f?' feito':'')),cab=no('div','bh');
-const m=x.t==='e'?porSlug.get(x.s):null;
-cab.append(no('strong',null,m?m.nome:'Revisão e questões'),no('span',null,(extra||'')+(m?'Estudo':'Retomada')+' · '+horas(sem.bloco)));li.append(cab);
-let acao=null;
-if(m){if(!x.i.length)li.append(no('p',null,'Sem itens pendentes para sugerir aqui: aprofunde o conteúdo ou resolva questões.'));
-else{const ul=no('ul','bi');x.i.forEach(h=>{const it=item(m,h),l=no('li'),a=no('a',null,it.n);a.href='#pl-'+m.slug;l.append(a,' '+it.t);if(it.a)l.append(' ',no('i','t23','2023'));if(it.st!=='p')l.append(' ',no('small',null,'· '+SIT[it.st]));ul.append(l)});li.append(ul);
-const p=x.i.map(h=>m.porH.get(h)).filter(f=>f.dataset.st==='p');
-if(x.f&&p.length)acao=botao('Marcar '+plural(p.length,'item','itens')+' como estudado'+(p.length>1?'s':''),'a'+i,()=>marcar(p,'e'))}}
-else{const ant=anteriores(i),g=new Map(),fs=new Set();ant.forEach(y=>{const mm=porSlug.get(y.s);if(!g.has(mm))g.set(mm,[]);y.i.forEach(h=>{g.get(mm).push(item(mm,h).n);fs.add(mm.porH.get(h))})});
+const infoSel=()=>sim.semanas.find(x=>x.ini===sel);
+const semanaSel=()=>{const i=infoSel();return sems.get(sel)||(i&&i.s)||null};
+/* qualquer alteração numa semana simulada passa a guardá-la */
+function garantir(){if(!sems.has(sel))sems.set(sel,JSON.parse(JSON.stringify(semanaSel())));return sems.get(sel)}
+function mudouSemana(ini){pintar();salvar('w-'+ini)}
+function anteriores(s,i){const l=[];for(let j=i-1;j>=0&&s.b[j].t==='e';j--)l.unshift(s.b[j]);return l}
+function listaItens(m,hs){const ul=no('ul','bi');hs.forEach(h=>{const it=m.porH.get(h),st=it.el.dataset.st,l=no('li'),a=no('a',null,it.n);a.href='#pl-'+m.slug;l.append(a,' '+it.t);if(it.a)l.append(' ',no('i','t23','2023'));if(st!=='p')l.append(' ',no('small',null,'· '+SIT[st]));ul.append(l)});return ul}
+function bloco(s,x,i,extra){const li=no('li','bl '+(x.t==='e'?'e':'r')+(x.f?' feito':'')),cab=no('div','bh'),m=x.s?porSlug.get(x.s):null;
+cab.append(no('strong',null,m?m.nome:'Revisão e questões'),no('span',null,(extra||'')+(x.t==='e'?'Estudo':x.t==='v'?'Revisão':'Retomada')+' · '+horas(s.bloco)));li.append(cab);
+let acao=null;const comecou=s.ini<=segunda();
+if(m){if(!x.i.length)li.append(no('p',null,x.t==='e'?'Sem assunto escolhido: aprofunde o conteúdo ou resolva questões.':'Revise o que já viu e resolva questões da disciplina.'));else li.append(listaItens(m,x.i));
+const alvo=x.t==='e'?'p':'e',l=x.i.map(h=>m.porH.get(h).el).filter(f=>f.dataset.st===alvo);
+if(x.f&&l.length)acao=botao('Marcar '+plural(l.length,'item','itens')+' como '+(x.t==='e'?'estudado':'revisado')+(l.length>1?'s':''),'a'+i,()=>PLANO.marcar(l.map(f=>[f,x.t==='e'?'e':'r'])))}
+else{const g=new Map(),fs=new Set();anteriores(s,i).forEach(y=>{const mm=porSlug.get(y.s);if(!g.has(mm))g.set(mm,[]);y.i.forEach(h=>{g.get(mm).push(mm.porH.get(h).n);fs.add(mm.porH.get(h).el)})});
 if(!g.size)li.append(no('p',null,'Retome conteúdos já estudados e resolva questões sobre eles.'));
-else{li.append(no('p',null,'Retome o que estava previsto desde a revisão anterior e resolva questões:'));const ul=no('ul','bi');g.forEach((ns,mm)=>ul.append(no('li',null,mm.nome+(ns.length?': '+(ns.length===1?'item ':'itens ')+ns.join(', '):''))));li.append(ul)}
-const e=[...fs].filter(f=>f.dataset.st==='e');
-if(x.f&&e.length)acao=botao('Marcar '+plural(e.length,'item','itens')+' como revisado'+(e.length>1?'s':''),'a'+i,()=>marcar(e,'r'))}
-const pe=no('div','ba'),ok=botao(x.f?'✓ Feito':'Marcar como feito','f'+i,()=>{x.f=x.f?0:1;pintar();salvar('atual')});
-ok.setAttribute('aria-pressed',!!x.f);ok.classList.add('ok');pe.append(ok);if(acao)pe.append(acao);li.append(pe);return li}
-function pintarSemana(){el('s-semana').hidden=!sem;if(!sem)return;
-const t=sem.b.length,f=sem.b.filter(x=>x.f).length,atual=segunda(),hoje=iso(new Date());
-el('s-titulo').textContent='3. Semana de '+curta(sem.ini)+' a '+curta(soma(sem.ini,6));
-el('s-feitos').textContent=f+' de '+t;el('s-horas').textContent=horas(f*sem.bloco);el('s-pct').textContent=(t?Math.floor(f*100/t):0)+'%';el('s-barra').style.width=(t?f*100/t:0)+'%';
-el('s-dica').textContent=sem.ini<atual?'Esta semana já terminou. Use “Montar minha semana” para guardar o resultado no histórico e montar uma nova.':vista==='dia'?'Siga os blocos de cada dia e marque o que concluir.':'Siga a ordem abaixo no seu ritmo. Se perder um dia, continue do próximo bloco pendente.';
+else{li.append(no('p',null,'Retome o que veio desde a revisão anterior e resolva questões:'));const ul=no('ul','bi');g.forEach((ns,mm)=>ul.append(no('li',null,mm.nome+(ns.length?': '+(ns.length===1?'item ':'itens ')+ns.join(', '):''))));li.append(ul)}
+const l=[...fs].filter(f=>f.dataset.st==='e');
+if(x.f&&l.length)acao=botao('Marcar '+plural(l.length,'item','itens')+' como revisado'+(l.length>1?'s':''),'a'+i,()=>PLANO.marcar(l.map(f=>[f,'r'])))}
+const pe=no('div','ba');
+if(comecou){const ok=botao(x.f?'✓ Feito':'Marcar como feito','f'+i,()=>{const w=garantir();w.b[i].f=w.b[i].f?0:1;mudouSemana(w.ini)});ok.setAttribute('aria-pressed',!!x.f);ok.classList.add('ok');pe.append(ok)}
+const ed=botao('Alterar','x'+i,()=>abrirEditor(i,x.d));ed.setAttribute('aria-label','Alterar bloco: '+(m?m.nome:'revisão e questões')+', '+DIAS[x.d]);pe.append(ed);
+if(acao)pe.append(acao);li.append(pe);return li}
+function pintarSemana(){const s=sim&&semanaSel();el('s-semana').hidden=!s;if(!s)return;
+const info=infoSel(),salva=sems.has(sel),atual=segunda(),hoje=agora(),prova=cfg.prova;
+const ops=[...sim.passadas.map(w=>[w,'Semana de '+curta(w)+' (anterior)']),...sim.semanas.map(x=>[x.ini,x.n+'ª · '+curta(x.ini)+' a '+curta(soma(x.ini,6))+(x.reta?' · reta final':'')+(x.salva?' · salva':'')])];
+const se=el('s-sel');se.textContent='';ops.forEach(([v,t])=>{const o=no('option',null,t);o.value=v;se.append(o)});se.value=sel;
+const p=ops.findIndex(o=>o[0]===sel);el('s-ant').disabled=p<=0;el('s-seg').disabled=p>=ops.length-1;
+el('s-titulo').textContent=(info?info.n+'ª semana de '+sim.semanas.length+': ':'Semana anterior: ')+curta(sel)+' a '+curta(soma(sel,6));
+el('s-situacao').textContent=(salva?'Semana salva: os ajustes gerais não a alteram.':'Simulação: muda conforme seu progresso e seus ajustes.')+(info&&info.reta?' Reta final, só com revisão e questões.':'')+(sel>atual?' Os blocos poderão ser marcados como feitos quando a semana começar.':'');
+el('s-fixar').hidden=salva;el('s-auto').hidden=!salva||!info;el('s-vazia').hidden=!info||!s.b.length;
+['s-fixar','s-auto','s-vazia'].forEach(i=>el(i).disabled=!pronto);
+const t=s.b.length,f=s.b.filter(x=>x.f).length;
+el('s-feitos').textContent=f+' de '+t;el('s-horas').textContent=horas(f*s.bloco);el('s-pct').textContent=pct(f,t)+'%';el('s-barra').style.width=(t?f*100/t:0)+'%';
+el('s-dica').textContent=vista==='dia'?'Use “Alterar” para escolher a disciplina e o assunto de um bloco, ou adicione blocos nos dias.':'Siga a ordem abaixo no seu ritmo. Se perder um dia, continue do próximo bloco pendente.';
 const g=el('s-grade');g.textContent='';
-if(vista==='dia'){g.className='grade';DIAS.forEach((nome,d)=>{const l=sem.b.map((x,i)=>[x,i]).filter(([x])=>x.d===d),dt=soma(sem.ini,d),c=no('section','dia'+(dt===hoje?' hoje':'')+(l.length?'':' livre'));
-const h=no('h4',null,nome+' · '+curta(dt));if(dt===hoje)h.append(' ',no('i','t23','Hoje'));c.append(h,no('p',null,l.length?l.filter(([x])=>x.f).length+' de '+plural(l.length,'bloco feito','blocos feitos')+' · '+horas(l.length*sem.bloco):d<sem.de?'Antes do início do planejamento':'Sem blocos'));
-if(l.length){const ol=no('ol');l.forEach(([x,i])=>ol.append(bloco(x,i)));c.append(ol)}g.append(c)})}
-else{g.className='ciclo';const ol=no('ol'),prox=sem.b.findIndex(x=>!x.f);sem.b.forEach((x,i)=>{const li=bloco(x,i,(i+1)+'º · '+(i===prox?'Próximo · ':''));if(i===prox)li.classList.add('prox');ol.append(li)});g.append(ol)}
+if(vista==='dia'){g.className='grade';DIAS.forEach((nome,d)=>{const dt=soma(sel,d),l=s.b.map((x,i)=>[x,i]).filter(([x])=>x.d===d),ehProva=dt===prova,depois=dt>prova;
+const c=no('section','dia'+(dt===hoje?' hoje':'')+(ehProva?' prova':'')),h=no('h4',null,nome+' · '+curta(dt));if(dt===hoje)h.append(' ',no('i','t23','Hoje'));if(ehProva)h.append(' ',no('i','t23','Prova'));c.append(h);
+c.append(no('p',null,ehProva?'Dia da prova.':depois?'Depois da prova.':l.length?l.filter(([x])=>x.f).length+' de '+plural(l.length,'bloco feito','blocos feitos')+' · '+horas(l.length*s.bloco):!salva&&info&&d<info.de?'Antes do início dos estudos':'Sem blocos'));
+if(l.length){const ol=no('ol');l.forEach(([x,i])=>ol.append(bloco(s,x,i)));c.append(ol)}
+if(dt<prova){const b=botao('+ Adicionar bloco','n'+d,()=>abrirEditor(null,d));b.classList.add('mais');b.setAttribute('aria-label','Adicionar bloco em '+nome+', '+curta(dt));c.append(b)}g.append(c)})}
+else{g.className='ciclo';const ol=no('ol'),prox=s.b.findIndex(x=>!x.f);s.b.forEach((x,i)=>{const li=bloco(s,x,i,(i+1)+'º · '+(i===prox?'Próximo · ':''));if(i===prox)li.classList.add('prox');ol.append(li)});g.append(ol);if(!s.b.length)g.append(no('p',null,'Nenhum bloco nesta semana. Mude para “Por dia” para adicionar.'))}
 const dist=el('s-dist');dist.textContent='';
-const linhas=mats.map(m=>[m.nome,sem.b.filter(x=>x.s===m.slug)]).filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length);
-const rv=sem.b.filter(x=>x.t==='r');if(rv.length)linhas.push(['Revisão e questões',rv]);
-linhas.forEach(([n,l])=>{const tr=no('tr'),th=no('th',null,n);th.scope='row';tr.append(th,no('td','num',l.filter(x=>x.f).length+' de '+l.length),no('td','num',horas(l.length*sem.bloco)));dist.append(tr)});
-const fora=mats.filter(m=>nota(m)>0&&!sem.b.some(x=>x.s===m.slug));
-el('s-fora').textContent=fora.length?'Fora desta semana: '+fora.map(m=>m.nome).join(', ')+'.':''}
-function pintar(){const foco=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.k:null;
+const ls=mats.map(m=>[m.nome,s.b.filter(x=>x.s===m.slug)]).filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length),rv=s.b.filter(x=>x.t==='r');if(rv.length)ls.push(['Revisão e questões',rv]);
+ls.forEach(([n,l])=>dist.append(linha(n,l.filter(x=>x.f).length+' de '+l.length,horas(l.length*s.bloco))));
+[...dist.querySelectorAll('td')].forEach(td=>td.className='num')}
+/* repete a simulação com mais horas ou mais itens por bloco até alcançar o alvo */
+function ritmo(alvo){const base=cfg,tentar=m=>{cfg={...base,...m};try{return simular().final>=alvo}finally{cfg=base}},r={};
+for(let q=base.qtd+1;q<=6;q++)if(tentar({qtd:q})){r.itens=q;break}
+const horasX=f=>base.h.map(x=>x?Math.min(14,Math.ceil(x*f*60/base.bloco-1e-9)*base.bloco/60):0);
+let lo=1,hi=Math.max(...base.h.filter(x=>x).map(x=>14/x));
+if(tentar({h:horasX(hi)})){for(let k=0;k<12;k++){const m=(lo+hi)/2;if(tentar({h:horasX(m)}))hi=m;else lo=m}r.horas=horasX(hi).reduce((a,b)=>a+b,0)}
+return r}
+function veredito(){const v=el('s-veredito');if(!pronto){v.textContent='Carregando…';return}
+if(!sim.valida){v.textContent='A data da prova precisa ser posterior a hoje. Ajuste o campo “Data da prova”.';return}
+if(!sim.minutos){v.textContent='Não há tempo de estudo até a prova. Informe horas nos dias da semana ou revise a data de início.';return}
+const falta=TOTAL-sim.final;
+if(!falta){const w=sim.semanas.find(x=>x.acum===TOTAL);v.textContent='Neste ritmo, os '+TOTAL+' itens do programa são vistos '+(sim.visto0===TOTAL?'e já constam como estudados ou previstos.':'até a semana de '+curta(w.ini)+(cfg.reta&&!w.reta?', antes da reta final.':'.'));return}
+let t='Neste ritmo, você chega à prova com '+sim.final+' dos '+TOTAL+' itens vistos ('+pct(sim.final,TOTAL)+'%). Ficam '+falta+' sem previsão.';
+const fora=mats.filter(m=>!nota(m)&&!cfg.fix.some(l=>l.includes(m.slug))).reduce((a,m)=>a+m.itens.length-sim.estado.visto.get(m.slug).size,0);
+if(fora)t+=' Desses, '+fora+' são de disciplinas deixadas de fora.';
+const h=cfg.h.reduce((a,b)=>a+b,0),alvo=TOTAL-fora;
+if(!h)t+=' Informe horas de estudo nos dias da semana para estimar o ritmo necessário.';
+else if(sim.final<alvo){const r=ritmo(alvo),o=[];
+if(r.horas)o.push('cerca de '+String(r.horas).replace('.',',')+' h por semana, nos mesmos dias (hoje, '+String(h).replace('.',',')+' h)');
+if(r.itens)o.push(r.itens+' itens por bloco com a carga atual');
+t+=o.length?' Para ver '+(fora?'todo o conteúdo das disciplinas ativas':'o programa inteiro')+' a tempo, a simulação indica '+o.join(' ou ')+'.':' A simulação não completa o programa só com até 14 h nos mesmos dias, nem só com 6 itens por bloco: combine os dois, acrescente dias ou revise a data de início, a reta final, as disciplinas fixadas e as semanas salvas.'}
+v.textContent=t}
+function pintarSimulacao(){const hoje=agora();
+el('s-dias').textContent=sim.valida?entre(hoje,cfg.prova):'–';el('s-nsem').textContent=sim.valida?sim.semanas.length:'–';
+el('s-htot').textContent=sim.valida?Math.round(sim.minutos/60)+' h':'–';el('s-visto').textContent=sim.valida?pct(sim.final,TOTAL)+'%':'–';
+veredito();const l=el('s-sim-linhas');l.textContent='';
+sim.semanas.forEach(x=>{const b=botao(x.n+'ª · '+curta(x.ini),'w'+x.ini,()=>ver(x.ini));b.setAttribute('aria-label','Ver a '+x.n+'ª semana, de '+curta(x.ini));
+const tr=linha(b,x.reta?'Reta final':'Conteúdo',horas(x.min),x.novos,pct(x.acum,TOTAL)+'%',x.salva?'Salva':'Simulada');tr.cells[2].className=tr.cells[4].className='num';['Fase','Horas','Itens novos','Programa visto','Situação'].forEach((r,i)=>tr.cells[i+1].dataset.rot=r);if(x.ini===sel)tr.className='atual';l.append(tr)});
+const c=el('s-cob');c.textContent='';
+if(sim.valida)mats.forEach(m=>{const n=m.itens.length,f=sim.estado.visto.get(m.slug).size,w=sim.conclui[m.slug];const tr=linha(m.nome,n,sim.hojeVisto.get(m.slug),f,n-f,w==='feito'?'Já vista':w?'Semana de '+curta(w):'Não conclui');['Itens','Vistos hoje','Até a prova','Sem previsão','Conclui em'].forEach((r,i)=>tr.cells[i+1].dataset.rot=r);c.append(tr)});
+const futuras=sim.semanas.filter(x=>x.salva&&x.ini>segunda());el('s-limpar').hidden=!futuras.length;el('s-limpar').disabled=!pronto;
+const ant=[...sim.passadas.map(w=>{const s=sems.get(w),f=s.b.filter(x=>x.f).length;return{ini:w,f,t:s.b.length,min:f*s.bloco,salva:true}}).filter(x=>x.t),...hist.filter(x=>!sems.has(x.ini))].sort((a,b)=>b.ini.localeCompare(a.ini));
+el('s-hist').hidden=!ant.length;const h=el('s-linhas');h.textContent='';
+ant.forEach(x=>{let n=longa(x.ini);if(x.salva){n=botao(n,'h'+x.ini,()=>ver(x.ini))}const tr=linha(n,x.f+' de '+x.t,horas(x.min),pct(x.f,x.t)+'%');[1,2,3].forEach(i=>tr.cells[i].className='num');h.append(tr)})}
+function pintarFixas(){const f=el('s-fix');f.textContent='';DIAS.forEach((nome,d)=>{const r=no('div','fx');r.append(no('strong',null,nome));
+cfg.fix[d].forEach(s=>{const m=porSlug.get(s),b=botao(m.nome+' ×','c'+d+s,()=>{cfg.fix[d]=cfg.fix[d].filter(x=>x!==s);mudouCfg()});b.className='chip';b.setAttribute('aria-label','Tirar '+m.nome+' de '+nome);r.append(b)});
+const sl=no('select');sl.dataset.k='s'+d;sl.disabled=!pronto;sl.setAttribute('aria-label','Adicionar disciplina em '+nome);const v=no('option',null,cfg.fix[d].length?'+ outra disciplina':'Automático · escolher disciplina');v.value='';sl.append(v);
+mats.filter(m=>!cfg.fix[d].includes(m.slug)).forEach(m=>{const o=no('option',null,m.nome);o.value=m.slug;sl.append(o)});
+sl.onchange=()=>{if(sl.value){cfg.fix[d].push(sl.value);mudouCfg()}};r.append(sl);
+if(cfg.fix[d].length&&!cfg.h[d])r.append(no('small',null,'Sem horas neste dia: informe o tempo acima.'));f.append(r)})}
+function pintar(){const a=document.activeElement,foco=a&&a.dataset?a.dataset.k:null,hoje=agora();
 $('#semana [data-dia]').forEach(i=>{if(i!==document.activeElement)i.value=cfg.h[i.dataset.dia];i.disabled=!pronto});
-for(const k of ['bloco','rev','max','qtd','ordem']){const s=el('s-'+k);s.value=cfg[k];s.disabled=!pronto}
-const tot=mats.reduce((a,m)=>a+nota(m),0);
+for(const k of ['bloco','rev','max','qtd','ordem','reta']){const s=el('s-'+k);s.value=cfg[k];s.disabled=!pronto}
+const pv=el('s-prova'),ini=el('s-inicio');pv.min=soma(hoje,1);ini.min=hoje;if(pv!==document.activeElement)pv.value=cfg.prova;if(ini!==document.activeElement)ini.value=cfg.inicio>hoje?cfg.inicio:hoje;pv.disabled=ini.disabled=!pronto;
+const tot=mats.reduce((s,m)=>s+nota(m),0);
 mats.forEach(m=>{const p=m.tr.querySelector('.s-peso'),n=m.tr.querySelector('.s-nivel');p.value=peso(m);n.value=nivel(m);p.disabled=n.disabled=!pronto;m.tr.querySelector('.parte').textContent=tot?(nota(m)*100/tot).toFixed(1).replace('.',',')+'%':'–'});
 el('s-sugestao').disabled=!pronto;
-const{T,R,E}=contas(),a=alvo(),ef=contas(a.de),ativas=mats.filter(m=>nota(m)>0).length,min=cfg.h.reduce((a,b)=>a+b,0)*60;
-el('s-total').textContent=!pronto?'':'Total: '+horas(min)+' por semana, em '+plural(T,'bloco','blocos')+' ('+E+' de estudo e '+R+' de revisão e questões).'+(T*cfg.bloco<min?' O tempo que não completa um bloco fica livre.':'')+(a.de&&nova()?' Começando hoje, esta semana fica com '+plural(ef.T,'bloco','blocos')+'.':'');
-el('s-quando-l').hidden=!nova();el('s-quando').disabled=!pronto;
-const atual=segunda(),g=el('s-gerar');
-g.textContent=nova()?'Montar minha semana':'Refazer a semana';
-g.disabled=!pronto||!ef.E||!ativas;
-el('s-prox').hidden=!sem||sem.ini!==atual;el('s-prox').disabled=!pronto||!E||!ativas;
-el('s-msg').textContent=!pronto?'':!E?'Informe tempo suficiente para pelo menos um bloco.':!ef.E?'Não há blocos de hoje até domingo. Escolha começar na próxima semana.':!ativas?'Ative pelo menos uma matéria.':sem&&sem.sig!==assinatura()&&sem.ini>=atual?'Há ajustes que ainda não estão na semana abaixo. Use “Refazer a semana” para aplicar.':'';
-el('s-hist').hidden=!hist.length;const l=el('s-linhas');l.textContent='';
-hist.forEach(x=>{const tr=no('tr'),th=no('th',null,curta(x.ini)+'/'+x.ini.slice(0,4));th.scope='row';tr.append(th,no('td','num',x.f+' de '+x.t),no('td','num',horas(x.min)),no('td','num',Math.floor(x.f*100/x.t)+'%'));l.append(tr)});
-pintarSemana();
-if(foco){const b=document.querySelector('#semana [data-k="'+foco+'"]')||document.querySelector('#semana [data-k="f'+foco.slice(1)+'"]');if(b)b.focus({preventScroll:true})}}
+const T=capacidade(0,7).reduce((s,b)=>s+b,0),R=revisoesDe(T),min=cfg.h.reduce((s,b)=>s+b,0)*60;
+el('s-total').textContent=!pronto?'':'Total: '+horas(min)+' por semana, em '+plural(T,'bloco','blocos')+' ('+(T-R)+' de estudo e '+R+' de revisão e questões).'+(T*cfg.bloco<min?' O tempo que não completa um bloco fica livre.':'')+(!tot?' Todas as disciplinas estão de fora: só os dias fixados receberão conteúdo.':'');
+pintarFixas();
+if(!pronto){veredito();el('s-semana').hidden=true;return}
+sim=simular();
+const validas=[...sim.passadas,...sim.semanas.map(x=>x.ini)];
+if(!validas.includes(sel)){const at=segunda();sel=validas.includes(at)?at:(sim.semanas[0]||{}).ini||validas[validas.length-1]||null;
+const p=sim.semanas[0],q=sim.semanas[1];if(p&&q&&sel===p.ini&&!p.salva&&!p.s.b.length)sel=q.ini}
+pintarSimulacao();pintarSemana();
+if(foco){const b=document.querySelector('#semana [data-k="'+foco+'"]')||document.querySelector('#semana [data-k="x'+foco.slice(1)+'"]')||document.querySelector('#semana [data-k="s'+foco.slice(1,2)+'"]');if(b)b.focus({preventScroll:true})}}
 
-function arquivar(){if(!sem||!sem.b.length)return;const f=sem.b.filter(x=>x.f).length;
-hist=[{ini:sem.ini,f,t:sem.b.length,min:f*sem.bloco},...hist.filter(x=>x.ini!==sem.ini)].sort((a,b)=>b.ini.localeCompare(a.ini)).slice(0,26)}
-function aplicar(ini,c0,guardar,de=0){if(guardar)arquivar();sem=montar(ini,c0,de);fechar();pintar();salvar('atual','hist')}
+/* editor de bloco */
+const dlg=el('s-editor');
+function opcoes(sl,l,v){sl.textContent='';l.forEach(([val,t])=>{const o=no('option',null,t);o.value=val;sl.append(o)});sl.value=v}
+function abrirEditor(i,d){const s=semanaSel(),x=i==null?null:s.b[i],slug=x&&x.s||cfg.fix[d][0]||mats[0].slug;
+edicao={i,semana:sel,marcados:new Set(x&&x.i||[])};
+el('s-ed-titulo').textContent=x?'Alterar bloco':'Novo bloco';
+const dias=DIAS.map((n,k)=>[k,n+' · '+curta(soma(sel,k))]).filter(([k])=>soma(sel,k)<cfg.prova||k===d);
+opcoes(el('s-ed-dia'),dias,d);el('s-ed-tipo').value=x?x.t:'e';opcoes(el('s-ed-mat'),mats.map(m=>[m.slug,m.nome]),slug);
+el('s-ed-busca').value='';el('s-ed-remover').hidden=!x;editorTipo();editorLista();dlg.showModal();el('s-ed-mat').focus()}
+function editorTipo(){const g=el('s-ed-tipo').value==='r';el('s-ed-lm').hidden=g;el('s-ed-assuntos').hidden=g}
+function editorLista(){const m=porSlug.get(el('s-ed-mat').value),l=el('s-ed-lista');l.textContent='';
+m.grupos.forEach(g=>{const sec=no('fieldset');sec.append(no('legend',null,g.nome));g.linhas.forEach(x=>{const r=no('label','ed-it'+(x.h?'':' pai'));r.style.setProperty('--k',x.k);const c=no('input');c.type='checkbox';
+if(x.h){c.value=x.h;c.checked=edicao.marcados.has(x.h);c.onchange=()=>{c.checked?edicao.marcados.add(x.h):edicao.marcados.delete(x.h);editorContar()}}
+else{const filhos=g.linhas.filter(y=>y.h&&y.n.startsWith(x.n+'.'));r.dataset.filhos=filhos.map(y=>y.h).join(' ');c.onchange=()=>{filhos.forEach(y=>c.checked?edicao.marcados.add(y.h):edicao.marcados.delete(y.h));editorContar()}}
+const t=no('span');t.append(no('b',null,x.n),' '+x.t);if(x.a)t.append(' ',no('i','t23','2023'));const st=x.h&&x.el.dataset.st;if(st&&st!=='p')t.append(' ',no('small',null,'· '+SIT[st]));r.append(c,t);r.dataset.busca=norm(x.n+' '+x.t+' '+g.nome);sec.append(r)});l.append(sec)});
+l.scrollTop=0;editorContar()}
+function editorContar(){$('#s-ed-lista .ed-it').forEach(r=>{const c=r.querySelector('input');if(r.classList.contains('pai')){const f=r.dataset.filhos.split(' ').filter(Boolean),n=f.filter(h=>edicao.marcados.has(h)).length;c.checked=!!f.length&&n===f.length;c.indeterminate=n>0&&n<f.length}else c.checked=edicao.marcados.has(c.value)});
+el('s-ed-cont').textContent=plural(edicao.marcados.size,'assunto escolhido','assuntos escolhidos')+(edicao.marcados.size?'':' (opcional)')+'.'}
+el('s-ed-busca').oninput=e=>{const q=norm(e.target.value.trim());$('#s-ed-lista .ed-it').forEach(r=>r.hidden=!!q&&!r.dataset.busca.includes(q));$('#s-ed-lista fieldset').forEach(f=>f.hidden=![...f.querySelectorAll('.ed-it')].some(r=>!r.hidden))};
+el('s-ed-busca').onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};
+el('s-ed-mat').onchange=()=>{edicao.marcados.clear();el('s-ed-busca').value='';editorLista()};
+el('s-ed-tipo').onchange=editorTipo;
+el('s-ed-cancelar').onclick=()=>dlg.close();
+function fecharEditor(mudar){if(!pronto||!edicao||edicao.semana!==sel||!semanaSel()){dlg.close();return}
+const w=garantir();mudar(w);w.b.sort((a,b)=>a.d-b.d);dlg.close();mudouSemana(w.ini)}
+el('s-ed-form').onsubmit=e=>{e.preventDefault();fecharEditor(w=>{const t=el('s-ed-tipo').value,d=+el('s-ed-dia').value,ant=edicao.i==null?null:w.b[edicao.i],m=porSlug.get(el('s-ed-mat').value);
+const novo=t==='r'?{d,t,f:ant?ant.f:0}:{d,t,s:m.slug,i:m.itens.filter(x=>edicao.marcados.has(x.h)).map(x=>x.h),f:ant?ant.f:0};
+if(ant&&ant.d===d)w.b[edicao.i]=novo;else{if(ant)w.b.splice(edicao.i,1);w.b.push(novo)}})};
+el('s-ed-remover').onclick=()=>fecharEditor(w=>w.b.splice(edicao.i,1));
+
+/* ações */
 const fechar=()=>{el('s-confirma').hidden=true;pendente=null};
-function confirmar(txt,fn){el('s-confirma-txt').textContent=txt;pendente=fn;el('s-confirma').hidden=false;el('s-sim').focus()}
-el('s-sim').onclick=()=>{if(pendente&&pronto)pendente()};el('s-nao').onclick=fechar;
-el('s-gerar').onclick=()=>{const a=alvo();
-if(nova())return aplicar(a.ini,sem?sem.c:{},!!sem,a.de);
-const f=sem.b.filter(x=>x.f).length,fn=()=>aplicar(a.ini,sem.c0,false,a.de);
-f?confirmar('Refazer a semana apaga a marcação de '+plural(f,'bloco feito','blocos feitos')+'. Os itens marcados no plano de estudo continuam como estão.',fn):fn()};
-el('s-prox').onclick=()=>{const f=sem.b.filter(x=>x.f).length,fn=()=>aplicar(soma(sem.ini,7),sem.c,true);
-f<sem.b.length?confirmar('A semana atual vai para o histórico com '+f+' de '+sem.b.length+' blocos feitos e sai da tela.',fn):fn()};
-const mudouCfg=()=>{fechar();pintar();salvar('config')};
+function confirmar(txt,fn,perto){const c=el('s-confirma');perto.parentNode.after(c);el('s-confirma-txt').textContent=txt;pendente=fn;c.hidden=false;el('s-sim').focus()}
+el('s-sim').onclick=()=>{const f=pendente;fechar();if(f&&pronto)f()};el('s-nao').onclick=fechar;
+el('s-fixar').onclick=()=>{const w=garantir();mudouSemana(w.ini)};
+el('s-auto').onclick=e=>{const w=sel,f=sems.get(w).b.filter(x=>x.f).length,fn=()=>{sems.delete(w);mudouSemana(w)};
+f?confirmar('Voltar ao automático apaga a marcação de '+plural(f,'bloco feito','blocos feitos')+' desta semana. Os itens marcados no plano de estudo continuam como estão.',fn,e.target):fn()};
+el('s-vazia').onclick=e=>confirmar('Remover todos os blocos desta semana para montá-la do zero?',()=>{const w=garantir();w.b=[];mudouSemana(w.ini)},e.target);
+el('s-limpar').onclick=e=>{const l=sim.semanas.filter(x=>x.salva&&x.ini>segunda()).map(x=>x.ini);
+confirmar('Descartar as escolhas guardadas em '+plural(l.length,'semana futura','semanas futuras')+'?',()=>{l.forEach(w=>sems.delete(w));pintar();salvar(...l.map(w=>'w-'+w))},e.target)};
+const ir=p=>{const l=[...sim.passadas,...sim.semanas.map(x=>x.ini)],i=l.indexOf(sel)+p;if(l[i]){sel=l[i];fechar();pintar()}};
+el('s-ant').onclick=()=>ir(-1);el('s-seg').onclick=()=>ir(1);el('s-sel').onchange=e=>{sel=e.target.value;fechar();pintar()};
+el('s-ir').onclick=()=>{if(pronto)el('s-semana').scrollIntoView()};
+function mudouCfg(){fechar();pintar();salvar('config')}
 $('#semana [data-dia]').forEach(i=>i.onchange=()=>{const v=Math.max(0,Math.min(14,Math.round((parseFloat(i.value)||0)*4)/4));cfg.h[i.dataset.dia]=v;i.value=v;mudouCfg()});
-for(const k of ['bloco','rev','max','qtd','ordem'])el('s-'+k).onchange=e=>{cfg[k]=k==='ordem'?e.target.value:+e.target.value;mudouCfg()};
+for(const k of ['bloco','rev','max','qtd','ordem','reta'])el('s-'+k).onchange=e=>{cfg[k]=k==='ordem'?e.target.value:+e.target.value;mudouCfg()};
+el('s-prova').onchange=e=>{if(ehData(e.target.value)&&e.target.value>'2000'){cfg.prova=e.target.value;mudouCfg()}};
+el('s-inicio').onchange=e=>{const v=e.target.value;cfg.inicio=ehData(v)&&v>agora()?v:'';sel=null;mudouCfg()};
+el('s-prova').onblur=()=>{el('s-prova').value=cfg.prova};el('s-inicio').onblur=()=>{const h=agora();el('s-inicio').value=cfg.inicio>h?cfg.inicio:h};
 mats.forEach(m=>m.tr.onchange=()=>{cfg.m[m.slug]=[+m.tr.querySelector('.s-peso').value,+m.tr.querySelector('.s-nivel').value];mudouCfg()});
 el('s-sugestao').onclick=()=>{cfg.m={};mudouCfg()};
-el('s-quando').value=diaHoje()>4?'prox':'atual';el('s-quando').onchange=()=>pintar();
 $('[data-vs]').forEach(b=>b.onclick=()=>{$('[data-vs]').forEach(x=>x.setAttribute('aria-pressed',x===b));vista=b.dataset.vs;pintarSemana()});
 
 PLANO.ouv.push((ev,a,b)=>{
-if(ev==='marcas'){if(pronto)pintar()}
-else if(ev==='local'){try{const d=JSON.parse(localStorage.getItem(LOCAL)||'{}');for(const k in DOCS)DOCS[k].ler(d[k])}catch(e){}pronto=true;pintar();status('Seu planejamento fica salvo somente neste navegador.')}
+if(ev==='marcas'){clearTimeout(adiar);if(pronto){if(el('semana').hidden)adiar=setTimeout(pintar,300);else pintar()}}
+else if(ev==='local'){try{const d=JSON.parse(localStorage.getItem(LOCAL)||'{}');lerCfg(d.config);lerHist(d.hist);antiga=lerSem(d.atual);sems=new Map();Object.entries(d.semanas||{}).forEach(([k,v])=>porSemana(k,v))}catch(e){}pronto=true;status('Seu planejamento fica salvo somente neste navegador.');migrar();pintar()}
 else if(ev==='conta')col=a;
-else if(ev==='docs'){for(const k in DOCS)if(!sujos.has(k)&&!ocupados.has(k))DOCS[k].ler(a['semana-'+k]);if(!b&&!pronto){pronto=true;status('Planejamento salvo na sua conta.')}pintar()}
-else if(ev==='erro'){pronto=false;pintar();status('Não foi possível acessar seu planejamento salvo. Recarregue a página para tentar de novo.',true)}});
+else if(ev==='docs'){const livre=k=>!sujos.has(k)&&!ocupados.has(k);
+if(livre('config'))lerCfg(a['semana-config']);if(livre('hist'))lerHist(a['semana-hist']);if(livre('atual'))antiga=lerSem(a['semana-atual']);
+for(const w of [...sems.keys()])if(livre('w-'+w)&&!a['semana-w-'+w]&&!(antiga&&antiga.ini===w))sems.delete(w);
+for(const id in a)if(id.startsWith('semana-w-')){const w=id.slice(9);if(livre('w-'+w))porSemana(w,a[id])}
+if(!b){if(!pronto){pronto=true;status('Planejamento salvo na sua conta.')}migrar(a)}pintar()}
+else if(ev==='erro'){pronto=false;dlg.close();pintar();status('Não foi possível acessar seu planejamento salvo. Recarregue a página para tentar de novo.',true)}});
 pintar();
 })();
 
