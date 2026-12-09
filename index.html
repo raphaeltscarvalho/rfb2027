@@ -256,12 +256,39 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #veu:not([hidden]){display:block;position:fixed;inset:0;z-index:28;background:rgba(0,0,0,.55)}
 .menu a{padding:.7rem .6rem}}
 @media (prefers-reduced-motion:reduce){#lateral{transition:none!important}}
+/* aba Cobertura da prova anterior */
+#cobertura input[type=checkbox]{flex:none;width:1.05rem;height:1.05rem;margin:0;padding:0;accent-color:var(--b);position:relative;top:.17rem}
+#cobertura .massa label{display:inline-flex;gap:.45rem;align-items:baseline;cursor:pointer}
+.cb-l{list-style:none;padding:0 0 0 .2rem;margin:.1rem 0 .8rem;font-size:.94rem}
+.cb-l li{padding-left:calc(var(--k,0)*1.15rem);margin:.2rem 0;color:var(--fg);scroll-margin-top:4rem}
+.cb-l label{display:flex;gap:.5rem;align-items:baseline;cursor:pointer}
+.cb-l label b{font:500 .75rem var(--fm);color:var(--ac);flex:none;min-width:2.7rem}
+.cb-l li.pai>label{font-weight:700}
+.cb-l li.peso>label>span{background:var(--n2);color:var(--t2);padding:0 .2rem}
+.cb-l li.feito>label>span{background:none;color:var(--mu)}
+.cb-l li p{font-size:.85rem;color:var(--mu);margin:.05rem 0 .3rem 1.55rem;padding-left:.6rem;border-left:2px solid var(--ac)}
+.cb-l li p b{font:500 .75rem var(--fm);color:var(--ac);margin-right:.35rem;white-space:nowrap}
+.cb-l li p em{font-style:normal;color:var(--t4)}
+.cb-l li.foco{outline:3px solid var(--ac);outline-offset:2px}
+#cobertura .pm>summary .barra i.r,#cobertura .cb-tab .barra i.r{background:var(--b)}
+#cobertura.filtrando .massa{display:none}
+.cb-tab td.num,.cb-tab th.num{text-align:right;white-space:nowrap}
+.cb-tab td.cbb{width:30%}
+.cb-tab td.cbb span{display:flex;gap:.5rem;align-items:center}
+.cb-tab td.cbb .barra{flex:1;min-width:3rem}
+.cb-tab tr.mod th{background:var(--th);font:700 .8rem var(--fd);text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+.cb-top{padding-left:1.4rem}
+.cb-top li{margin:.35rem 0}
+.cb-top small{display:block;color:var(--mu)}
+.cb-top .g{font:700 .8rem var(--fm);color:var(--t1);background:var(--n1);padding:0 .35rem;border-radius:3px;margin-right:.35rem;white-space:nowrap}
+.cb-met li{margin:.35rem 0;max-width:72ch}
+@media (max-width:640px){.cb-tab th:nth-child(3),.cb-tab td:nth-child(3),.cb-tab td.cbb .barra{display:none}.cb-tab td.cbb{width:auto;text-align:right}.cb-tab td.cbb span{justify-content:flex-end}.cb-l label b{min-width:2.2rem}}
 </style>
 <div class="barra-topo"><button type="button" id="abre-menu" aria-controls="lateral" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><span id="onde">Início</span></div>
 <div id="veu" hidden></div>
 <aside id="lateral">
 <div class="marca"><strong>Raio-X do Edital</strong><span>Auditor-Fiscal da Receita Federal</span></div>
-<nav class="menu" aria-label="Páginas"><a href="#inicio" class="m-ini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 10v10h12V10"/></svg><span>Início</span></a><details class="mg" open><summary>Concurso 2027</summary><ul><li><a href="#p2027"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>Matérias e dificuldade</span></a></li><li><a href="#mudancas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg><span>O que entra e sai</span></a></li><li><a href="#conteudo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 10h8M8 14h8"/></svg><span>Conteúdo programático</span></a></li><li><a href="#atencao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg><span>Pontos de atenção</span></a></li></ul></details><details class="mg" open><summary>Meu estudo</summary><ul><li><a href="#plano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Plano de estudo</span></a></li><li><a href="#semana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><span>Planejamento semanal</span></a></li></ul></details><details class="mg" open><summary>Concurso de 2022</summary><ul><li><a href="#p2022"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 8v4l3 2"/></svg><span>Provas e regras</span></a></li><li><a href="#provas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 18v.5"/></svg><span>O que caiu</span></a></li><li><a href="#conteudo22"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6l2 2h8v10H4z"/></svg><span>Conteúdo de 2022</span></a></li></ul></details></nav>
+<nav class="menu" aria-label="Páginas"><a href="#inicio" class="m-ini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 10v10h12V10"/></svg><span>Início</span></a><details class="mg" open><summary>Concurso 2027</summary><ul><li><a href="#p2027"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>Matérias e dificuldade</span></a></li><li><a href="#mudancas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg><span>O que entra e sai</span></a></li><li><a href="#conteudo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 10h8M8 14h8"/></svg><span>Conteúdo programático</span></a></li><li><a href="#atencao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg><span>Pontos de atenção</span></a></li></ul></details><details class="mg" open><summary>Meu estudo</summary><ul><li><a href="#plano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Plano de estudo</span></a></li><li><a href="#semana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><span>Planejamento semanal</span></a></li><li><a href="#cobertura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z M15 3.5A8 8 0 0 1 20.5 9H15z"/></svg><span>Cobertura da prova anterior</span></a></li></ul></details><details class="mg" open><summary>Concurso de 2022</summary><ul><li><a href="#p2022"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 8v4l3 2"/></svg><span>Provas e regras</span></a></li><li><a href="#provas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 18v.5"/></svg><span>O que caiu</span></a></li><li><a href="#conteudo22"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6l2 2h8v10H4z"/></svg><span>Conteúdo de 2022</span></a></li></ul></details></nav>
 <p class="indep">Página de estudo independente, sem vínculo com a Receita Federal ou a FGV.</p>
 </aside>
 <main id="corpo">
@@ -275,7 +302,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <div class="r"><strong id="i-r">–</strong><span>Revisados</span></div>
 </div>
 <div class="aviso"><p><strong>Programa provisório.</strong> Os conteúdos de 2027 podem mudar no edital de abertura. A data da prova usada aqui é uma referência, não confirmada oficialmente: você pode alterá-la no <a href="#semana">planejamento semanal</a>.</p></div>
-<h2>Concurso 2027</h2><ul class="cartoes"><li><a href="#p2027"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg><strong>Matérias e dificuldade</strong><span>As 15 matérias do programa provisório, por módulo, e minha estimativa de dificuldade.</span></a></li><li><a href="#mudancas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg><strong>O que entra e sai</strong><span>Mapa gráfico dos assuntos novos, detalhados, movidos e retirados em relação a 2022.</span></a></li><li><a href="#conteudo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 10h8M8 14h8"/></svg><strong>Conteúdo programático</strong><span>Todos os itens numerados de 2027, com busca e o que caiu em 2023.</span></a></li><li><a href="#atencao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg><strong>Pontos de atenção</strong><span>O que a prova de 2023 cobrou, ligado ao programa atual.</span></a></li></ul><h2>Meu estudo</h2><ul class="cartoes"><li><a href="#plano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><strong>Plano de estudo</strong><span>Marque cada conteúdo como pendente, estudado ou revisado.</span></a></li><li><a href="#semana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><strong>Planejamento semanal</strong><span>Escolha o que estudar em cada dia e simule as semanas até a prova.</span></a></li></ul><h2>Concurso de 2022</h2><ul class="cartoes"><li><a href="#p2022"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 8v4l3 2"/></svg><strong>Provas e regras</strong><span>Estrutura das provas, regras de aprovação, pesos e dificuldade.</span></a></li><li><a href="#provas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 18v.5"/></svg><strong>O que caiu</strong><span>Assunto de cada questão das provas de 19/03/2023.</span></a></li><li><a href="#conteudo22"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6l2 2h8v10H4z"/></svg><strong>Conteúdo de 2022</strong><span>O Anexo I anterior, por matéria, com busca.</span></a></li></ul>
+<h2>Concurso 2027</h2><ul class="cartoes"><li><a href="#p2027"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg><strong>Matérias e dificuldade</strong><span>As 15 matérias do programa provisório, por módulo, e minha estimativa de dificuldade.</span></a></li><li><a href="#mudancas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg><strong>O que entra e sai</strong><span>Mapa gráfico dos assuntos novos, detalhados, movidos e retirados em relação a 2022.</span></a></li><li><a href="#conteudo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 10h8M8 14h8"/></svg><strong>Conteúdo programático</strong><span>Todos os itens numerados de 2027, com busca e o que caiu em 2023.</span></a></li><li><a href="#atencao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg><strong>Pontos de atenção</strong><span>O que a prova de 2023 cobrou, ligado ao programa atual.</span></a></li></ul><h2>Meu estudo</h2><ul class="cartoes"><li><a href="#plano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><strong>Plano de estudo</strong><span>Marque cada conteúdo como pendente, estudado ou revisado.</span></a></li><li><a href="#semana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><strong>Planejamento semanal</strong><span>Escolha o que estudar em cada dia e simule as semanas até a prova.</span></a></li><li><a href="#cobertura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z M15 3.5A8 8 0 0 1 20.5 9H15z"/></svg><strong>Cobertura da prova anterior</strong><span>Marque o que já estudou e veja quanto do que caiu em 2023 você já cobre.</span></a></li></ul><h2>Concurso de 2022</h2><ul class="cartoes"><li><a href="#p2022"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 8v4l3 2"/></svg><strong>Provas e regras</strong><span>Estrutura das provas, regras de aprovação, pesos e dificuldade.</span></a></li><li><a href="#provas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 18v.5"/></svg><strong>O que caiu</strong><span>Assunto de cada questão das provas de 19/03/2023.</span></a></li><li><a href="#conteudo22"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6l2 2h8v10H4z"/></svg><strong>Conteúdo de 2022</strong><span>O Anexo I anterior, por matéria, com busca.</span></a></li></ul>
 </div>
 </div>
 
@@ -676,6 +703,53 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </div>
 </div>
 
+<div id="cobertura" class="view" data-titulo="Cobertura da prova anterior">
+<header class="capa"><p class="trilha">Meu estudo</p><h1>Cobertura da prova anterior</h1><p>Marque o que já estudou e veja quanto do que caiu em 2023 você já cobre no programa de 2027.</p></header>
+<div class="wrap">
+<div class="aviso"><p><strong>Marcações separadas do plano de estudo.</strong> O que você marca aqui não muda o <a href="#plano">plano de estudo</a> nem o <a href="#semana">planejamento semanal</a>. Se quiser começar do que já marcou lá, use o botão “Trazer do plano de estudo”.</p></div>
+<p id="cb-salvo" class="salvo" role="status">Carregando suas marcações…</p>
+<div class="placar">
+<div class="r"><strong id="cb-pct">–</strong><span>das questões de 2023 cobertas</span></div>
+<div class="e"><strong id="cb-q">–</strong><span id="cb-q-r">questões cobertas</span></div>
+<div><strong id="cb-it">–</strong><span id="cb-it-r">itens do programa estudados</span></div>
+</div>
+<div class="barra grande" id="cb-barra" aria-hidden="true"><i class="r"></i></div>
+<p id="cb-resumo"></p>
+
+<h2>Por matéria</h2>
+<p>Quantas questões de 2023 cada matéria teve ligadas ao programa de 2027, e quanto disso você já cobriu.</p>
+<table class="cb-tab"><thead><tr><th>Matéria</th><th class="num">Questões em 2023</th><th class="num">Cobertas</th><th>Cobertura</th></tr></thead><tbody id="cb-tab"></tbody></table>
+
+<h2 data-nav="Onde render mais">Onde o estudo rende mais agora</h2>
+<p>Os itens com mais questões de 2023 ainda não cobertas. O número verde é quanto a estimativa sobe se você estudar o item inteiro.</p>
+<ol class="cb-top" id="cb-top"></ol>
+
+<h2 data-nav="Marcar">Marcar o que já estudei</h2>
+<p>Marque cada item que você já estudou. Marcar um item com subitens marca todos eles. Itens <mark>destacados</mark> caíram em 2023, com as questões listadas abaixo; os outros não mudam a estimativa, mas você pode marcá-los para registrar o estudo.</p>
+<div class="ctl">
+<label for="cb-busca">Buscar</label><input id="cb-busca" type="search" placeholder="ex.: IOF, probabilidade">
+<button id="cb-so" type="button" aria-pressed="false">Só o que caiu em 2023</button>
+<button id="cb-abrir" type="button">Abrir todas as matérias</button>
+<span id="cb-res" aria-live="polite"></span>
+</div>
+<div class="ctl">
+<button id="cb-importar" type="button" disabled>Trazer do plano de estudo</button>
+<button id="cb-limpar" type="button" disabled>Desmarcar tudo</button>
+<span id="cb-aviso" aria-live="polite"></span> <button id="cb-desfazer" type="button" hidden>Desfazer</button>
+</div>
+<div id="cb-lista"></div>
+
+<h2 data-nav="Como é calculado">Como a estimativa é calculada</h2>
+<ul class="cb-met" id="cb-met">
+<li><strong>Base:</strong> as questões objetivas da prova de 19/03/2023 (edital de 2022) que a página <a href="#conteudo">Conteúdo programático</a> liga a algum item do programa de 2027. Cada questão vale 1, como no edital. As 4 questões anuladas entram, porque o assunto foi cobrado. As <span id="cb-sem">10</span> questões sem item correspondente ficam de fora, porque não há o que marcar.</li>
+<li><strong>Questão ligada a mais de um item:</strong> o peso se divide igualmente entre eles. Ela só conta inteira quando todos estiverem estudados.</li>
+<li><strong>Item com subitens:</strong> a questão ligada a ele se espalha por igual entre os subitens. Estudar metade dos subitens cobre metade da questão.</li>
+<li><strong>Estudado é tudo ou nada:</strong> a estimativa não mede o quanto você domina o item, só se já passou por ele.</li>
+<li><strong>Discursivas:</strong> as 2 discursivas (60 pontos) não entram no número principal. A cobertura delas aparece no resumo acima.</li>
+<li><strong>É um retrato de uma única prova.</strong> O número de questões de cada matéria em 2027 ainda não foi definido, e a ligação entre questões e itens é uma classificação minha, feita por leitura automatizada. Use como bússola, não como previsão.</li>
+</ul>
+</div>
+</div>
 <div id="p2022" class="view" data-titulo="Provas e regras">
 <header class="capa"><p class="trilha">Concurso de 2022</p><h1>Provas e regras</h1><p>Estrutura das provas, regras de aprovação, pesos e dificuldade.</p></header>
 <div class="wrap">
@@ -1402,6 +1476,129 @@ else if(ev==='erro'){pronto=false;dlg.close();pintar();status('Não foi possíve
 pintar();
 })();
 
+
+/* cobertura da prova anterior: marcações próprias, separadas do plano; estimativa ponderada pelas questões de 2023 */
+(()=>{
+const el=id=>document.getElementById(id),raiz=el('cobertura'),LOCAL='afrfb-cobertura-2027',DOC='cobertura';
+const num=(x,d)=>x.toFixed(d).replace('.',','),pctf=x=>Math.floor(x*100+1e-9)+'%';
+const qtxt=x=>{const t=num(x,Math.abs(x-Math.round(x))<.05?0:1);return t+(t==='1'?' questão':' questões')};
+/* 1. o programa e as questões vêm da página Conteúdo programático */
+const mats=[],itens=new Map(),questoes=new Map();
+const idPl=f=>'i-'+f.closest('.pm').dataset.slug+'-'+f.dataset.n.replace(/\./g,'-'),PLF=new Set($('#plano li.folha').map(idPl));
+$('.mat27').forEach(a=>{const m={slug:a.id.slice(2),nome:a.querySelector('h3').textContent.trim(),mod:a.querySelector('.meta').textContent.split('·')[0].trim(),grupos:[],itens:[]};
+a.querySelectorAll('.grupos27 details').forEach(d=>{const g={nome:d.querySelector('summary span').textContent.trim(),itens:[],m};
+d.querySelectorAll('li').forEach(li=>{const sp=li.querySelector(':scope>span'),b=sp.querySelector('b');
+const it={id:li.id,n:li.dataset.n,k:+(li.style.getPropertyValue('--k')||0),txt:sp.textContent.slice(b?b.textContent.length:0).trim(),m,g,qs:[],filhos:[],folhas:[],pai:null,w:0,pf:0};
+li.querySelectorAll(':scope>p').forEach(p=>{const r=p.querySelector('b').textContent.trim();let q=questoes.get(r);
+if(!q){q={r,obj:/Q\d+$/.test(r),txt:[...p.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join('').trim().replace(/\s*·\s*$/,''),extra:[...p.querySelectorAll('em')].map(e=>e.textContent),itens:[]};questoes.set(r,q)}
+q.itens.push(it);it.qs.push(q)});
+g.itens.push(it);m.itens.push(it);itens.set(it.id,it)});m.grupos.push(g)});
+const porN=new Map(m.itens.map(i=>[i.n,i]));
+m.itens.forEach(i=>{const k=i.n.lastIndexOf('.');const p=k>0&&porN.get(i.n.slice(0,k));if(p){i.pai=p;p.filhos.push(i)}});
+/* marcável: item sem subitens, ou que o plano também trata como item (ex.: 2.4.1 de Estatística, cujos subitens pulam o 2.4.1.1) */
+m.itens.forEach(i=>{i.marca=!i.filhos.length||PLF.has(i.id);if(i.marca)for(let x=i;x;x=x.pai)x.folhas.push(i)});
+m.folhas=m.itens.filter(i=>i.marca);m.grupos.forEach(g=>g.folhas=g.itens.filter(i=>i.marca));mats.push(m)});
+const objs=[...questoes.values()].filter(q=>q.obj),disc=[...questoes.values()].filter(q=>!q.obj),TOTAL=objs.length;
+objs.forEach(q=>q.itens.forEach(i=>i.w+=1/q.itens.length));
+itens.forEach(i=>{if(i.w)i.folhas.forEach(f=>f.pf+=i.w/i.folhas.length)});
+mats.forEach(m=>{m.peso=m.itens.reduce((s,i)=>s+i.w,0)});
+const folhas=[...itens.values()].filter(i=>i.marca);
+const relevante=i=>i.folhas.some(f=>f.pf>0);
+el('cb-sem').textContent=140-TOTAL;
+
+/* 2. lista para marcar */
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const caixa=(alvo,rot)=>{const c=mk('input');c.type='checkbox';c.disabled=true;c._alvo=alvo;if(rot)c.setAttribute('aria-label',rot);return c};
+const caixas=[],lista=el('cb-lista');
+mats.forEach(m=>{const d=mk('details','pm');d.dataset.slug=m.slug;m.el=d;
+const s=mk('summary'),pn=mk('span','pn',m.nome);pn.append(mk('small','',m.mod+' · '+qtxt(m.peso)+' em 2023'));
+m.barra=mk('span','barra');m.barra.setAttribute('aria-hidden','true');m.barra.append(mk('i','r'));m.cont=mk('em','cont');s.append(pn,m.barra,m.cont);d.append(s);
+const mm=mk('div','massa'),lm=mk('label'),cm=caixa(m.folhas);caixas.push(cm);lm.append(cm,'Marcar a matéria inteira');mm.append(lm);d.append(mm);
+m.grupos.forEach(g=>{const gd=mk('details','pg');g.el=gd;const gs=mk('summary');gs.append(mk('span','',g.nome));
+const nq=new Set(g.itens.flatMap(i=>i.qs.filter(q=>q.obj))).size;if(nq)gs.append(mk('em','sim',nq+' em 2023'));g.cont=mk('em','cont');gs.append(g.cont);gd.append(gs);
+const gm=mk('div','massa'),lg=mk('label'),cg=caixa(g.folhas);caixas.push(cg);lg.append(cg,'Marcar o tópico inteiro');gm.append(lg);gd.append(gm);
+const ul=mk('ul','cb-l');g.itens.forEach(i=>{const li=mk('li',(i.filhos.length?'pai':'folha')+(i.w?' peso':''));li.id='cb-'+i.id;li.style.setProperty('--k',i.k);i.el=li;
+const l=mk('label'),c=caixa(i.folhas);caixas.push(c);i.cx=c;l.append(c,mk('b','',i.n),mk('span','',i.txt));li.append(l);
+i.qs.forEach(q=>{const p=mk('p');p.append(mk('b','',q.r),q.txt);q.extra.forEach(x=>{p.append(' · ',mk('em','',x))});li.append(p)});ul.append(li)});
+gd.append(ul);d.append(gd)});lista.append(d)});
+
+/* 3. estado e cálculo */
+let marc=new Set(),pronto=false,col=null,sujo=false,ocupado=false,tempo=0,desfazer=null;
+const cov=i=>i.folhas.reduce((s,f)=>s+(marc.has(f.id)?1:0),0)/i.folhas.length;
+const covQ=q=>q.itens.reduce((s,i)=>s+cov(i),0)/q.itens.length;
+const covM=m=>m.itens.reduce((s,i)=>s+(i.w?i.w*cov(i):0),0);
+const status=(t,erro)=>{const s=el('cb-salvo');s.textContent=t;s.classList.toggle('erro',!!erro)};
+function pintar(){
+caixas.forEach(c=>{const n=c._alvo.filter(f=>marc.has(f.id)).length;c.checked=n===c._alvo.length;c.indeterminate=n>0&&n<c._alvo.length;c.disabled=!pronto});
+itens.forEach(i=>i.el.classList.toggle('feito',i.folhas.every(f=>marc.has(f.id))));
+const cob=objs.reduce((s,q)=>s+covQ(q),0),est=folhas.filter(f=>marc.has(f.id)).length;
+el('cb-pct').textContent=pronto?pctf(cob/TOTAL):'–';el('cb-q').textContent=pronto?num(cob,1).replace(/,0$/,''):'–';el('cb-q-r').textContent='de '+TOTAL+' questões equivalentes cobertas';
+el('cb-it').textContent=pronto?est:'–';el('cb-it-r').textContent='de '+folhas.length+' itens do programa estudados';
+el('cb-barra').firstChild.style.width=cob*100/TOTAL+'%';
+const dtx=disc.sort((a,b)=>a.r<b.r?-1:1).map(q=>q.r.toLowerCase()+' '+pctf(covQ(q))).join(' e ');
+el('cb-resumo').textContent=pronto?'Das '+TOTAL+' questões objetivas de 2023 com assunto no programa de 2027, você já estudou o conteúdo equivalente a '+qtxt(cob)+' ('+pctf(cob/TOTAL)+'). No programa inteiro, '+est+' de '+folhas.length+' itens ('+pctf(est/folhas.length)+') estão marcados. Cobertura dos temas das discursivas: '+dtx+'.':'';
+const tb=el('cb-tab');tb.textContent='';let mod='';
+mats.forEach(m=>{const c=covM(m);
+if(m.mod!==mod){mod=m.mod;const r=mk('tr','mod'),h=mk('th','',mod);h.colSpan=4;r.append(h);tb.append(r)}
+const r=mk('tr'),h=mk('th'),a=mk('a','',m.nome);a.href='#cb-m-'+m.slug;a.onclick=e=>{e.preventDefault();irPara(m.el)};h.append(a);
+const b=mk('td','cbb'),sp=mk('span'),br=mk('span','barra');br.append(mk('i','r'));br.firstChild.style.width=c*100/m.peso+'%';sp.append(br,pctf(c/m.peso));b.append(sp);
+r.append(h,mk('td','num',num(m.peso,0)),mk('td','num',num(c,1).replace(/,0$/,'')),b);tb.append(r);
+m.barra.firstChild.style.width=c*100/m.peso+'%';
+m.cont.textContent=qtxt(c)+' de '+num(m.peso,0)+' cobertas · '+m.folhas.filter(f=>marc.has(f.id)).length+' de '+m.folhas.length+' itens estudados'});
+mats.forEach(m=>m.grupos.forEach(g=>{g.cont.textContent=g.folhas.filter(f=>marc.has(f.id)).length+'/'+g.folhas.length}));
+const top=el('cb-top');top.textContent='';
+[...itens.values()].filter(i=>i.w).map(i=>({i,r:i.w*(1-cov(i))})).filter(x=>x.r>.01).sort((a,b)=>b.r-a.r||a.i.m.peso-b.i.m.peso).slice(0,8).forEach(({i,r})=>{
+const li=mk('li'),a=mk('a','',i.n+' '+i.txt);a.href='#cb-'+i.id;a.onclick=e=>{e.preventDefault();irPara(i.el)};
+li.append(mk('span','g','+'+num(r*100/TOTAL,1)+' p.p.'),a,mk('small','',i.m.nome+' · '+i.g.nome+' · '+qtxt(r)+' não cobertas'));top.append(li)});
+if(!top.children.length)top.append(mk('li','',pronto?'Tudo o que caiu em 2023 está coberto.':'Carregando…'));
+const imp=novasDoPlano();el('cb-importar').disabled=!pronto||!imp.length;el('cb-importar').textContent='Trazer do plano de estudo'+(imp.length?' ('+imp.length+(imp.length===1?' item novo)':' itens novos)'):'');
+el('cb-limpar').disabled=!pronto||!marc.size}
+
+/* itens marcados como estudados ou revisados no plano (lidos da própria página do plano) */
+function novasDoPlano(){return $('#plano li.folha').filter(f=>f.dataset.st==='e'||f.dataset.st==='r').map(idPl).filter(id=>itens.has(id)&&itens.get(id).marca&&!marc.has(id))}
+
+/* 4. salvar: banco da conta quando o plano usa um; senão, o navegador */
+const dados=()=>({ids:[...marc].sort()});
+function ler(d){marc=new Set((d&&Array.isArray(d.ids)?d.ids:[]).filter(x=>typeof x==='string'&&itens.has(x)&&itens.get(x).marca))}
+async function enviar(){if(ocupado)return;ocupado=true;let falhou=false;
+while(sujo){sujo=false;try{await col.doc(DOC).set(dados())}catch(e){sujo=true;falhou=true;break}}
+ocupado=false;status(falhou?'Não foi possível salvar as últimas marcações. Mantenha a página aberta e tente marcar de novo.':'Marcações salvas na sua conta.',falhou)}
+function salvar(){if(!col){try{localStorage.setItem(LOCAL,JSON.stringify(dados()));status('Salvo somente neste navegador. Outros aparelhos não verão estas marcações.')}catch(e){status('Não é possível salvar nesta visualização: as marcações se perdem ao fechar a página.',true)}return}
+sujo=true;status('Salvando…');clearTimeout(tempo);tempo=setTimeout(enviar,500)}
+function aplicar(ids,v,rotulo){const antes=new Set(marc);let n=0;ids.forEach(id=>{if(marc.has(id)!==v){v?marc.add(id):marc.delete(id);n++}});if(!n)return;
+pintar();salvar();if(rotulo){desfazer=antes;el('cb-aviso').textContent=rotulo(n);el('cb-desfazer').hidden=false}else{desfazer=null;el('cb-aviso').textContent='';el('cb-desfazer').hidden=true}}
+const plural=(n,a,b)=>n+' '+(n===1?a:b);
+lista.addEventListener('change',e=>{const c=e.target;if(!c._alvo||!pronto)return;const ids=c._alvo.map(f=>f.id);
+aplicar(ids,c.checked,ids.length>1?n=>plural(n,'item','itens')+(c.checked?' marcado'+(n===1?'':'s'):' desmarcado'+(n===1?'':'s'))+'.':null)});
+el('cb-importar').onclick=()=>aplicar(novasDoPlano(),true,n=>plural(n,'item trazido','itens trazidos')+' do plano de estudo.');
+el('cb-limpar').onclick=()=>aplicar([...marc],false,n=>plural(n,'item desmarcado','itens desmarcados')+'.');
+el('cb-desfazer').onclick=()=>{if(!desfazer)return;marc=desfazer;desfazer=null;pintar();salvar();el('cb-aviso').textContent='Marcação desfeita.';el('cb-desfazer').hidden=true};
+
+/* 5. busca e filtro */
+function filtrar(){const q=norm(el('cb-busca').value.trim()),so=el('cb-so').getAttribute('aria-pressed')==='true';let n=0;
+mats.forEach(m=>{const mn=q&&norm(m.nome).includes(q);let am=false;
+m.grupos.forEach(g=>{const gn=mn||(q&&norm(g.nome).includes(q));const vis=new Set();
+g.itens.forEach(i=>{const casa=(!q||gn||[i,...anc(i)].some(x=>norm(x.n+' '+x.txt+' '+x.qs.map(y=>y.txt).join(' ')).includes(q)))&&(!so||relevante(i));if(casa){vis.add(i);anc(i).forEach(x=>vis.add(x));if(i.marca)n++}});
+g.itens.forEach(i=>i.el.hidden=!vis.has(i));g.el.hidden=!vis.size;if(q||so)g.el.open=!!vis.size;if(vis.size)am=true});
+m.el.hidden=!am;if(q||so)m.el.open=am});
+raiz.classList.toggle('filtrando',!!(q||so));
+el('cb-res').textContent=!(q||so)?'':n?plural(n,'item','itens'):'Nenhum item encontrado.'}
+const anc=i=>{const l=[];for(let x=i.pai;x;x=x.pai)l.push(x);return l};
+el('cb-busca').oninput=filtrar;
+el('cb-so').onclick=()=>{const b=el('cb-so');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');filtrar()};
+el('cb-abrir').onclick=()=>{const o=mats.some(m=>!m.el.open);mats.forEach(m=>m.el.open=o);el('cb-abrir').textContent=o?'Fechar todas as matérias':'Abrir todas as matérias'};
+function irPara(alvo){if(alvo.hidden||alvo.closest('[hidden]')){el('cb-busca').value='';el('cb-so').setAttribute('aria-pressed','false');filtrar()}
+for(let x=alvo;x;x=x.parentElement)if(x.tagName==='DETAILS')x.open=true;alvo.scrollIntoView({block:'center'});
+if(alvo.tagName==='LI'){alvo.classList.add('foco');setTimeout(()=>alvo.classList.remove('foco'),2000);alvo.querySelector('input').focus({preventScroll:true})}}
+
+PLANO.ouv.push((ev,a,b)=>{
+if(ev==='local'){col=null;try{ler(JSON.parse(localStorage.getItem(LOCAL)||'{}'))}catch(e){}pronto=true;status('Suas marcações ficam salvas somente neste navegador.');pintar()}
+else if(ev==='conta')col=a;
+else if(ev==='docs'){if(!sujo&&!ocupado)ler(a[DOC]);if(!b&&!pronto){pronto=true;status('Marcações salvas na sua conta.')}pintar()}
+else if(ev==='erro'){pronto=false;pintar();status('Não foi possível acessar suas marcações salvas. Recarregue a página para tentar de novo.',true)}
+else if(ev==='marcas'&&pronto){const imp=novasDoPlano();el('cb-importar').disabled=!imp.length;el('cb-importar').textContent='Trazer do plano de estudo'+(imp.length?' ('+imp.length+(imp.length===1?' item novo)':' itens novos)'):'')}});
+pintar();
+})();
 </script>
 
 </body></html>
