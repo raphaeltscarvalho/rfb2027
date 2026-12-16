@@ -229,6 +229,11 @@ main{display:block;margin-left:calc(var(--lat) + env(safe-area-inset-left,0px));
 .mg{margin-top:.7rem}.mg>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:.35rem .6rem;font:700 .75rem var(--fd);letter-spacing:.08em;text-transform:uppercase;color:var(--faixa-mu)}
 .mg>summary::-webkit-details-marker{display:none}#lateral .mg>summary::before{content:none}.mg>summary::after{content:"+";font-size:1rem}.mg[open]>summary::after{content:"−"}
 #lateral a:focus-visible,#lateral summary:focus-visible{outline:2px solid var(--am);outline-offset:-2px}
+#lateral .conta{margin:1.2rem .3rem 0;padding:.75rem;border:1px solid rgba(255,255,255,.22);border-radius:6px;font-size:.85rem;line-height:1.4;color:var(--faixa-mu)}
+#lateral .conta p{margin:0}
+#lateral .conta button{margin-top:.6rem;min-height:44px;width:100%;padding:.5rem .8rem;border:0;border-radius:4px;background:var(--am);color:#071d41;font:inherit;font-weight:600;cursor:pointer}
+#lateral .conta button:disabled{opacity:.6;cursor:default}
+#lateral .conta button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #lateral .indep{margin:auto 0 0;padding:1.2rem .6rem 0;font-size:.78rem;line-height:1.35;color:var(--faixa-mu)}
 .capa{background:var(--faixa);color:var(--faixa-fg);border-bottom:5px solid var(--am);padding-block:1.5rem 1.25rem;padding-left:max(16px,env(safe-area-inset-right,0px),calc((100% - 62rem)/2));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .capa h1{font-size:clamp(1.7rem,4vw,2.5rem);color:var(--faixa-fg)}.capa p{margin:.4rem 0 0;color:var(--faixa-mu)}
@@ -289,6 +294,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <aside id="lateral">
 <div class="marca"><strong>Raio-X do Edital</strong><span>Auditor-Fiscal da Receita Federal</span></div>
 <nav class="menu" aria-label="Páginas"><a href="#inicio" class="m-ini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 10v10h12V10"/></svg><span>Início</span></a><details class="mg" open><summary>Concurso 2027</summary><ul><li><a href="#p2027"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>Matérias e dificuldade</span></a></li><li><a href="#mudancas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg><span>O que entra e sai</span></a></li><li><a href="#conteudo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 10h8M8 14h8"/></svg><span>Conteúdo programático</span></a></li><li><a href="#atencao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg><span>Pontos de atenção</span></a></li></ul></details><details class="mg" open><summary>Meu estudo</summary><ul><li><a href="#plano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Plano de estudo</span></a></li><li><a href="#semana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><span>Planejamento semanal</span></a></li><li><a href="#cobertura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z M15 3.5A8 8 0 0 1 20.5 9H15z"/></svg><span>Cobertura da prova anterior</span></a></li></ul></details><details class="mg" open><summary>Concurso de 2022</summary><ul><li><a href="#p2022"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 8v4l3 2"/></svg><span>Provas e regras</span></a></li><li><a href="#provas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 18v.5"/></svg><span>O que caiu</span></a></li><li><a href="#conteudo22"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6l2 2h8v10H4z"/></svg><span>Conteúdo de 2022</span></a></li></ul></details></nav>
+<div id="conta" class="conta" hidden><p id="conta-txt"></p><button type="button" id="conta-btn" hidden></button></div>
 <p class="indep">Página de estudo independente, sem vínculo com a Receita Federal ou a FGV.</p>
 </aside>
 <main id="corpo">
@@ -1070,6 +1076,48 @@ busca27.oninput=filtrar27;
 so27.onclick=()=>{so27.setAttribute('aria-pressed',so27.getAttribute('aria-pressed')!=='true');filtrar27()};
 function limpar27(alvo){busca27.value='';so27.setAttribute('aria-pressed','false');filtrar27();for(let x=alvo;x;x=x.parentElement)if(x.tagName==='DETAILS')x.open=true}
 
+/* conta Google (Firebase): login e banco na nuvem quando o site roda fora do Claude */
+const CONTA=(()=>{
+const CFG={apiKey:"AIzaSyDHL_W0gAvL9ZFG6MwGPUrRWoVE8undyNc",authDomain:"rfb2027-cd6af.firebaseapp.com",projectId:"rfb2027-cd6af",storageBucket:"rfb2027-cd6af.firebasestorage.app",messagingSenderId:"521424352698",appId:"1:521424352698:web:1111bea2f921e70efd5983"};
+const VER='13.4.0',el=id=>document.getElementById(id);
+/* no próprio Firebase Hosting, o login usa o domínio do site (o redirecionamento funciona melhor assim) */
+if(/^rfb2027-cd6af\.(web\.app|firebaseapp\.com)$/.test(location.hostname))CFG.authDomain=location.hostname;
+const caixa=el('conta'),txt=el('conta-txt'),btn=el('conta-btn');
+function mostrar(t,rot,acao){caixa.hidden=false;txt.textContent=t;btn.hidden=!rot;if(rot){btn.textContent=rot;btn.disabled=false;btn.onclick=acao}}
+const script=src=>new Promise((ok,falha)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=falha;document.head.appendChild(s)});
+async function carregar(){for(const m of ['app','auth','firestore'])await script('https://www.gstatic.com/firebasejs/'+VER+'/firebase-'+m+'-compat.js')}
+/* o que já estava salvo neste navegador, no formato dos documentos do banco */
+function locais(){const r={},ler=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+const p=ler('afrfb-plano-2027');if(obj(p))for(const k in p)if(obj(p[k]))r['plano-'+k]=p[k];
+const s=ler('afrfb-semana-2027');if(obj(s)){if(obj(s.config))r['semana-config']=s.config;if(obj(s.hist))r['semana-hist']=s.hist;
+if(obj(s.atual)&&Object.keys(s.atual).length)r['semana-atual']=s.atual;if(obj(s.semanas))for(const w in s.semanas)if(obj(s.semanas[w]))r['semana-w-'+w]=s.semanas[w]}
+const c=ler('afrfb-cobertura-2027');if(obj(c)&&Array.isArray(c.ids))r['cobertura']=c;
+for(const k in r)r[k]=JSON.parse(JSON.stringify(r[k]));return r}
+/* primeira sincronização: se a conta ainda não tem nada, leva o que está neste navegador */
+async function migrar(fs,col){let snap;try{snap=await col.get({source:'server'})}catch(e){return}
+if(!snap.empty)return;const d=locais(),ks=Object.keys(d);if(!ks.length)return;
+try{for(let i=0;i<ks.length;i+=400){const b=fs.batch();ks.slice(i,i+400).forEach(k=>b.set(col.doc(k),d[k]));await b.commit()}}catch(e){}}
+/* devolve a coleção do usuário logado, ou null para usar só o navegador */
+async function iniciar(){
+if(!/^https?:$/.test(location.protocol)){mostrar('Para entrar com Google, abra o site pelo endereço publicado. Aberto como arquivo, o progresso fica só neste navegador.');return null}
+mostrar('Verificando sua conta…');btn.hidden=true;
+try{await Promise.race([carregar(),new Promise((_,f)=>setTimeout(f,10000))])}catch(e){mostrar('Não foi possível carregar o login agora. O progresso fica salvo neste navegador.');return null}
+let auth,fs;try{firebase.initializeApp(CFG);auth=firebase.auth();fs=firebase.firestore()}catch(e){mostrar('Não foi possível iniciar o login. O progresso fica salvo neste navegador.');return null}
+const prov=new firebase.auth.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
+let inicial;const usuario=await new Promise(ok=>auth.onAuthStateChanged(u=>{if(inicial===undefined){inicial=u?u.uid:null;ok(u)}else if((u?u.uid:null)!==inicial)location.reload()}));
+async function entrar(){btn.disabled=true;txt.textContent='Abrindo o login do Google…';
+try{await auth.signInWithPopup(prov)}catch(e){const c=e&&e.code;
+if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'){try{await auth.signInWithRedirect(prov);return}catch(e2){e=e2}}
+const m={'auth/popup-closed-by-user':'Login cancelado.','auth/cancelled-popup-request':'Login cancelado.','auth/unauthorized-domain':'Este endereço não está autorizado no Firebase (Authentication > Configurações > Domínios autorizados).','auth/network-request-failed':'Sem conexão com o Google. Tente de novo.'};
+mostrar((m[e&&e.code]||'Não foi possível entrar ('+((e&&e.code)||'erro')+').')+' O progresso continua salvo neste navegador.','Entrar com Google',entrar)}}
+if(!usuario){mostrar('Seu progresso está salvo só neste navegador. Entre para guardá-lo na nuvem e ver em outros aparelhos.','Entrar com Google',entrar);return null}
+const col=fs.collection('users/'+usuario.uid+'/dados');
+mostrar('Sincronizando…');await migrar(fs,col);
+mostrar('Conectado como '+(usuario.email||usuario.displayName||'conta Google')+'. O progresso fica salvo na nuvem.','Sair',async()=>{btn.disabled=true;try{await auth.signOut()}catch(e){location.reload()}});
+/* a primeira leitura pode vir do cache local; sem includeMetadataChanges a confirmação do servidor não chegaria */
+return{doc:k=>col.doc(k),onSnapshot:(ok,erro)=>col.onSnapshot({includeMetadataChanges:true},ok,erro)}}
+return{iniciar}})();
+
 /* ligação com o planejamento semanal, que usa as mesmas marcações e o mesmo banco */
 const PLANO={ouv:[],emitir(...a){this.ouv.forEach(f=>f(...a))}};
 (()=>{
@@ -1169,8 +1217,9 @@ pintar();
 PLANO.marcar=l=>pronto?aplicarMarcas(l):[];
 (async()=>{await 0;let db=null,id=null;
 try{if(window.claude&&window.claude.use){const [d,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);db=d;id=u&&await u.id()}}catch(e){}
-if(!db||!id){modoLocal();return}
-col=db.collection('data/users/'+id);PLANO.emitir('conta',col);
+col=db&&id?db.collection('data/users/'+id):await CONTA.iniciar();
+if(!col){modoLocal();return}
+PLANO.emitir('conta',col);
 const espera=setTimeout(()=>status('Ainda não foi possível acessar seu progresso salvo. As marcações serão liberadas quando ele carregar.',true),10000);
 col.onSnapshot(snap=>{const por={};snap.docs.forEach(d=>por[d.id]=d.data());
 CHAVES.forEach(k=>{if(!sujos.has(k)&&!ocupados.has(k))ler(k,por['plano-'+k])});
